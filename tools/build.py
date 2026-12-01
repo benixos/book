@@ -127,6 +127,15 @@ def link_fixes(body, titles):
     return "\n".join(parts)
 
 
+# The top bar is shared with benixos.com so the two sites read as one.
+TOPBAR = ('<header class="top"><a class="home" href="https://benixos.com/">'
+          '<picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)">'
+          '<img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a>'
+          '<nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a>'
+          '<a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a>'
+          '<a href="index.html" aria-current="page">The Book</a></nav></header>')
+
+
 def nav_html(pages, cur):
     items, last = [], None
     for p in pages:
@@ -165,8 +174,17 @@ def page_html(pages, i, body_html, has_mermaid):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{desc}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:image" content="https://benixos.com/og-image.png">
 <link rel="stylesheet" href="assets/site.css">
-</head><body><div class="wrap">
+</head><body>
+{TOPBAR}
+<div class="wrap">
 {nav_html(pages, p["slug"])}
 <main>
 {body_html}
