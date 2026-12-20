@@ -51,6 +51,7 @@ GROUPS = {
     "09": "The system", "10": "The system",
     "11": "Underneath and on top", "12": "Underneath and on top",
     "13": "Practice", "14": "Practice", "15": "Practice", "16": "Practice",
+    "40": "Kits",
     "90": "Reference",
 }
 

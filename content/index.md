@@ -38,6 +38,33 @@ BenixOS is a distributed operating system. It is composed of Kits, speaks the He
 14. [Status](14-status.html)
 15. [Roadmap](15-roadmap.html)
 
+### Kits
+One page for each Kit that is alpha, pre-release or design. The rule they follow is in [4. Kits](04-kits.html).
+
+- [Application Kit](40-application-kit.html)
+- [App Store Kit](40-app-store-kit.html)
+- [Device Kit](40-device-kit.html)
+- [Errand Kit](40-errand-kit.html)
+- [Fabric Kit](40-fabric-kit.html)
+- [Identity Kit](40-identity-kit.html)
+- [Inference Kit](40-inference-kit.html)
+- [Interface Kit](40-interface-kit.html)
+- [Manifest Kit](40-manifest-kit.html)
+- [Media Kit](40-media-kit.html)
+- [Message Kit](40-message-kit.html)
+- [Mold Kit](40-mold-kit.html)
+- [Platform Kit](40-platform-kit.html)
+- [Score Kit](40-score-kit.html)
+- [Service Kit](40-service-kit.html)
+- [Spec Kit](40-spec-kit.html)
+- [Stash Kit](40-stash-kit.html)
+- [Storage Kit](40-storage-kit.html)
+- [Substrate Kit](40-substrate-kit.html)
+- [Venue Kit](40-venue-kit.html)
+- [Work Strip Kit](40-work-strip-kit.html)
+
+Retired or set aside: a Kit for application context that a newer Kit replaced, a design-token Kit that was archived, and one combined entry for a device program that is paused. They have no page.
+
 ### Reference
 - [Glossary](90-glossary.html)
 - [About this book](about.html)
