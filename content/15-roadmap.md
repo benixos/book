@@ -9,7 +9,7 @@ title: "15. Roadmap"
 
 ## How releases work
 
-BenixOS ships in numbered lines, `0.1` to `0.6`, then `1.0`. Each line has an **exit test**, run with `benix verify <line>`, and a line is done only when that command exits 0 on a real cluster. Some checks in an exit test are measured by the command. Others are a person's written sign-off, and the command labels them as such.
+BenixOS ships in numbered lines, `0.1` to `0.8`, then `1.0`. Each line has an **exit test**, run with `benix verify <line>`, and a line is done only when that command exits 0 on a real cluster. Some checks in an exit test are measured by the command. Others are a person's written sign-off, and the command labels them as such.
 
 A breaking change happens only at a line boundary, and the release notes list it. Products built on BenixOS pin a line and move forward when they choose.
 
@@ -40,11 +40,15 @@ A breaking change happens only at a line boundary, and the release notes list it
 
 **0.6. Beyond the house.** Scoped peering between separate households or offices, media across the wide-area network, and a desktop compositor of our own.
 
+**0.7. Lock-down.** An end-to-end review of the code and the interfaces, so that what ships in `1.0` is what was reviewed. Every wire message, grant, token, manifest format and public interface is listed once with an owner and decided: freeze it, keep it experimental, or remove it. The security model is re-checked from each threat to its control. The conformance suites run on every release, every temporary exemption is closed, and every known limit is either fixed or written down. This book is checked against the code as part of it.
+
+**0.8. Kit by Kit.** A person reviews every Kit, one at a time: its public interface, tests, documentation, status label and how it fits the one-Kit, one-service, one-binary rule. Each review ends in one recorded decision: stay alpha, move to pre-release, become a candidate for stable, fold into another Kit, or retire. The Kit pages in this book carry the result.
+
 **1.0. Public.** Key custody with second and third signing keys held by two owners. Frozen contracts for the wire, grants, tokens and the node contract, with a conformance suite. And a **stranger test**: someone who did not build it starts from a fresh machine, follows only this book and reaches the exit test.
 
 ## What is not promised
 
-There are no dates, nothing in `0.4` or later is a commitment, and nothing here is a comparison with another system. If a line's exit test cannot be written honestly, the line is not ready to be called done.
+There are no dates and nothing in `0.4` or later is a commitment. `0.7` and `0.8` are a first draft of how the lock-down will work. Nothing here is a comparison with another system. If a line's exit test cannot be written honestly, the line is not ready to be called done.
 
 ## Next
 
