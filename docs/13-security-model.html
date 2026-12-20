@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>13. The security model · The BenixOS Book</title>
-<meta name="description" content="A design with a small built core. Built: the executor&#x27;s default-deny policy, container identity and lease handling, and a signed-channel prototype with throwaway keys. Draft: owner-signed grants, sign">
+<meta name="description" content="A design with a built core that is growing. Built: the executor&#x27;s default-deny policy, container identity and lease handling, the mutual-TLS link between nodes (running on a live cluster), owner-signe">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,12 +14,12 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html" aria-current="page">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html" aria-current="page">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="13-the-security-model">13. The security model</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p><strong>A design with a small built core.</strong> Built: the executor's default-deny policy, container identity and lease handling, and a signed-channel prototype with throwaway keys. <strong>Draft:</strong> owner-signed grants, signed placements, sealing of node messages and typed addresses. This page summarises the design; it is not a threat model.</p>
+<p><strong>A design with a built core that is growing.</strong> Built: the executor's default-deny policy, container identity and lease handling, the mutual-TLS link between nodes (running on a live cluster), owner-signed app install orders, an Ed25519-signed lock that admits Kits to the kernel, and the kernel's private admin socket. A signed-channel prototype with throwaway keys also exists. <strong>Draft:</strong> owner-signed capability grants, signed placements, sealing of node messages and typed addresses. The kernel has not been shown running as a service on the live cluster. This page summarises the design; it is not a threat model.</p>
 </div>
 
 <h2 id="principles">Principles</h2>
@@ -52,6 +52,21 @@
 <td>Hub to node</td>
 <td>Sealed frames</td>
 <td>The seal proves only "some household device", so the registry signature goes <strong>inside</strong></td>
+</tr>
+<tr>
+<td>Operator to kernel</td>
+<td>Read-only questions (<code>get</code>, <code>describe</code>, <code>logs</code>)</td>
+<td>A private socket (<code>0600</code>, in a <code>0700</code> directory); the peer's credentials are checked</td>
+</tr>
+<tr>
+<td>Owner to node</td>
+<td>App install orders</td>
+<td>An Ed25519 signature from the household root key naming the host, the app and its hash; checked by the small privileged helper</td>
+</tr>
+<tr>
+<td>Kit to kernel</td>
+<td>A Kit service to run</td>
+<td>For BenixOS and its forks, a Kit is admitted only through an Ed25519-signed lock checked at start-up. A Kit the operator declares as their own (user class only) needs no lock. Key rotation, revocation and update checks are not built</td>
 </tr>
 <tr>
 <td>Registry to node</td>
@@ -97,8 +112,8 @@
 </tr>
 <tr>
 <td><strong>A stolen executor token</strong></td>
-<td>The NodeAgent class cannot place or start anything. It can read the specs on its node and report status</td>
-<td>The token does not expire</td>
+<td>The NodeAgent class cannot place or start anything. It can read the specs on its node and report status. A certificate admits a machine and the token picks the node; both are handed over by hand</td>
+<td>The single-node bundle's token does not expire; tokens minted for cluster nodes default to 90 days</td>
 </tr>
 <tr>
 <td><strong>A stolen app token</strong></td>
@@ -128,7 +143,7 @@
 <tr>
 <td><strong>Remote code execution over the LAN, by design</strong></td>
 <td>Pinned TLS and a token suit the owner's own machines only; signed placements and grants come first</td>
-<td>Mutual-TLS link built, simulated only</td>
+<td>Mutual-TLS link built and running on a live cluster; signed placements and grants are not built</td>
 </tr>
 <tr>
 <td><strong>A workload escapes or exfiltrates</strong></td>
@@ -136,9 +151,14 @@
 <td>Built; egress is open</td>
 </tr>
 <tr>
-<td><strong>Binary services have no sandbox</strong></td>
-<td>A separate process group and cleared environment only</td>
-<td>Gap</td>
+<td><strong>A Kit service escapes or abuses the machine</strong></td>
+<td>Started by the kernel under its own user and group, in its own cgroup, with <code>no_new_privs</code> and a cleared environment; a stop ends the whole process tree. Read-only root and a socket-family limit are left to a service unit, and none ships yet. The kernel runs only on Ubuntu 24.04 and refuses other hosts. Without a systemd unit around it, it refuses to start unless an operator accepts an unsandboxed development host. On a Mac, the separate node executor runs workloads under a default-deny sandbox profile with a process-count limit only; CPU is not limited and memory is polled</td>
+<td>Partial; the kernel is not shown running as a service on the live cluster</td>
+</tr>
+<tr>
+<td><strong>An unsigned or tampered Kit or app is installed</strong></td>
+<td>The kernel admits BenixOS and fork Kits only through a signed lock, checked at start-up; the privileged helper checks an app order's signature offline. An operator's own Kits are admitted unsigned, user class only</td>
+<td>Built for those two paths; no rotation, revocation or update path</td>
 </tr>
 </tbody>
 </table></div>

@@ -5,7 +5,7 @@ title: "8. The gateway and services"
 # 8. The gateway and services
 
 > [!info] State
-> **Gateway: Built.** Its repository carries a test suite, which was not re-run for this edit. Whether a gateway runs on the current cluster was not re-checked for release 0.2.
+> **Gateway: Built.** Its repository has a test suite. The release 0.2 exit check does not exercise the gateway, so this book does not say whether one runs on the current cluster.
 >
 > The split into a node agent and a smaller gateway is **Draft**: the code has not been split.
 
@@ -46,7 +46,7 @@ It stays one repository and one install command, as two units.
 
 A **glue** is a service adapter. It exposes an upstream service, such as a media server, a home-automation hub, a DNS filter or a camera system, as nodes in the namespace. Glues are service adapters, not gateway features.
 
-**The rule is that a glue binds loopback and requires authentication.** The code enforces part of it. Authentication is optional: a glue started with a token completes a mutual challenge with the gateway, and refuses to start on any address that is not loopback. A glue started without a token does neither check.
+**The design rule is that a glue binds loopback and requires authentication.**
 
 ## The service catalog
 

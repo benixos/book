@@ -29,7 +29,7 @@ There is one grant system:
 2. **An address is parsed once into a typed value** that rejects every non-canonical spelling. The gate, the proof-of-possession signature and the executor all consume that one value.
 3. **The executor builds upstream requests from typed segments** with per-segment encoding, then **asserts** scheme, host, port, base prefix and segment count. Unknown means deny.
 
-A prototype of the typed-address rule exists (not re-checked for release 0.2). The spellings a parser must survive include `//`, `.`, `..`, `%2e`, `%2f`, double encoding, `\`, `?`, `#`, `;`, case variants, Unicode, control characters and empty segments.
+A spike of the typed-address rule was written outside any repository's main branch; no released component carries it. The spellings a parser must survive include `//`, `.`, `..`, `%2e`, `%2f`, double encoding, `\`, `?`, `#`, `;`, case variants, Unicode, control characters and empty segments.
 
 ### Attenuation and revocation
 
@@ -69,7 +69,7 @@ Identity Kit's main branch carries a `cap` feature. It is not in the published 0
 - a signed revocation list that only moves forward, which can revoke a principal or one delegation chain;
 - an offline verifier that re-checks narrowing at every hop, fails closed, and returns an opaque error across a wire while keeping the exact reason for a local audit log.
 
-A chain has at most 16 blocks and a delegated block lives at most a day. A path must already be in plain form (no empty, `.` or `..` segment, and only a small set of characters) and is matched segment by segment. Its 25 capability tests pass.
+A chain has at most 16 blocks and a delegated block lives at most a day. A path must already be in plain form (no empty, `.` or `..` segment, and only a small set of characters) and is matched segment by segment.
 
 It is the first code behind the design above, and it stops short of it: the verifier takes the revocation list as an optional input, and the typed-address rule for upstream requests is separate. The [Roadmap](15-roadmap.html) lists a breaking release of the identity library with revocation built in.
 
@@ -80,8 +80,10 @@ Releases 0.1 and 0.2 built three mechanisms that check a signature or a caller. 
 | Mechanism | What it checks | What it covers |
 |---|---|---|
 | **Owner-signed app order** | An Ed25519 signature, verified strictly before the order is parsed. The order names an account, a host, a sequence number, an issue and expiry time, one app with its size and hash, and a per-device list of who may open it. The helper refuses a stale sequence number (a high-water mark is committed before it applies anything), a time outside the window, another host's order, and a component that does not match the signed hash | Installing or removing one Wasm app on one host |
-| **Signed Kit lock** | An Ed25519 signature over domain-separated bytes, under a key the operator pinned; at most 256 Kits, each with a manifest hash and an entry hash | Admitting a BenixOS or fork Kit to the kernel |
+| **Signed Kit lock** | An Ed25519 signature over domain-separated bytes, under a key the operator pinned; at most 256 Kits, each with a manifest hash and an entry hash | Admitting a BenixOS or fork Kit to the kernel, at start-up only |
 | **Admin socket** | Mode `0600` in a `0700` directory. The peer's user id, asked of the operating system, must be the kernel's or root | `benix get`, `describe` and `logs` |
+
+**Limits of the signed Kit lock.** The kernel reads it once, at start-up. A Kit the operator declares as `owner` or `dev` needs no lock and runs as a user-class Kit on the operator's word. There is one pinned key per origin, with no rotation or revocation, no persistent floor on the lock's sequence number, and no signed update path. Changing a key means editing the kernel's configuration.
 
 `benix-root`, the privileged helper, runs a closed list of fixed operations. It opens each program it runs and checks that it is a regular file owned by root, not writable by group or others and not setuid, and it has no sockets.
 

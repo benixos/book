@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Kit (sketch) · The BenixOS Book</title>
+<meta name="description" content="Planned, and very early. This page records an idea so we can plan around it. It is not a design and not a commitment: it may change shape, change name or be dropped. There is no Game Kit code, it is n">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="The BenixOS Book">
+<meta property="og:title" content="Game Kit (sketch) · The BenixOS Book">
+<meta property="og:image" content="https://benixos.com/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html" aria-current="page">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<main>
+<h1 id="game-kit-sketch">Game Kit (sketch)</h1>
+<div class="callout callout-info">
+<p class="callout-title">State</p>
+<p><strong>Planned, and very early.</strong> This page records an idea so we can plan around it. It is <strong>not a design</strong> and <strong>not a commitment</strong>: it may change shape, change name or be dropped. There is no Game Kit code, it is <strong>not a registered Kit</strong>, and it has no entry in the Kit registry (<a href="04-kits.html">Kits</a>).</p>
+<p>A <strong>sketch</strong> is a set of names and boundaries on paper. A <strong>spike</strong> is a small experiment run once, on one machine. Two spikes have been run; neither built a Game Kit.</p>
+<p>Every part below is <strong>Planned</strong>: the Cartridge host API, the Fat CAS Manifest, the surface and input-grab contract, and the sound part.</p>
+</div>
+
+<h2 id="the-problem">The problem</h2>
+<p>A game or spatial app needs things an ordinary app does not. It needs a display surface and raw input, low-latency sound, saves for each person in a household, and one build that reaches machines with different processors and operating systems.</p>
+<p>The sketch asks how to provide those without each game bundling its own shell and engine runtime. It also asks how to do it without giving a game authority over the trusted parts of the screen.</p>
+<p>An earlier idea was that every game builds its own shell. The sketch replaces it: most games are ordinary apps, and only a real alternative shell needs shell privileges.</p>
+<h2 id="three-rungs-and-two-forms-between-them">Three rungs, and two forms between them</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>For</th>
+<th>How it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Puzzle, card, board and casual games; viewers; ordinary apps</td>
+<td>Wasm, hosted by an application runtime (Application Kit is the candidate; see "What is not decided") and painted by the stock shell. No extra privilege</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Games and spatial apps with their own renderer and raw input</td>
+<td>A normal native app that asks Casement for a local GPU surface and an input grab. Casement can take both back at any time</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>A real alternative shell, such as a living-room gamepad shell or a kiosk</td>
+<td>A thin program over the shell-host library. It needs an owner-signed admission, which is not designed yet</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rung 1.5, Cartridge.</strong> A game ships one portable Wasm module plus its shared assets. A trusted runner, compiled once for each platform by the platform's maintainers, runs it. The runner uses the platform's own graphics and audio and takes input as actions. The sketch gives the runner the job of enforcing memory and frame budgets. Neither spike tested such a runner.</p>
+<p><strong>Rung 2, Fat CAS Manifest.</strong> Rung 2 describes how a game is trusted. The Fat CAS Manifest describes how it would be delivered.</p>
+<p>One signed manifest points at mostly shared, architecture-neutral assets in Storage Kit, plus thin per-operating-system, per-architecture slices of native code. A machine fetches the assets and only its own slice, and household machines can share asset chunks over the local network.</p>
+<p>The sketch assumes most of a game's bytes are assets, not code. That has not been measured.</p>
+<p><strong>Not planned.</strong>
+- A single fat native binary. Each operating system has its own executable format, and none of them gives one file a loader for every other system.
+- A Windows executable format as a native BenixOS game format.
+- A game-engine Kit, a general state Kit, or extra sub-Kits split out of the shell.
+- Adopting a Wasm GPU standard now. See the spike results.</p>
+<h2 id="casement-and-the-shell">Casement and the shell</h2>
+<p>Casement is the compositor and shell server. It stays a server and is not a Kit. Shell logic that needs no window system is extracted as an internal library inside Casement's own repository (working name <code>shell-host</code>; the spike called it <code>casement-shell-core</code>). A painter interface separates laying out a scene from drawing it, so a second shell can supply its own painter.</p>
+<p>Casement remains the only authority for focus, the system key chord and trusted consent dialogs. A game never draws a consent dialog.</p>
+<p>A Rung 2 game may embed <code>shell-host</code> only in a permanently reduced-trust overlay mode. In that mode it cannot draw consent dialogs, hold signing keys or grant capabilities.</p>
+<p>The revocable grab is only real once Casement owns the screen. Today Casement runs as an ordinary window under another desktop, which is not a full-trust mode. Casement as a full compositor is a later line on the <a href="15-roadmap.html">Roadmap</a>.</p>
+<h2 id="the-one-kit-rule">The one-Kit rule</h2>
+<p>The Kit rule is one Kit, one service role, one binary. The sketch describes the Game Kit as a client-side library. It has no daemon of its own in the first version, and it is never linked into the kernel, the privileged helper or the Venue node.</p>
+<p><strong>OPEN.</strong> A library with no service role and no binary does not obviously fit the rule. It would also have to pass the test in <a href="04-kits.html">Kits</a>: two independent consumers, an invariant no Kit holds, and more than a module's worth of surface. The sources do not settle this. No game consumer exists yet.</p>
+<h2 id="what-it-would-sit-on">What it would sit on</h2>
+<ul>
+<li><strong>Storage Kit</strong> for content-addressed assets, and for per-person saves. Storage Kit is alpha and not yet for real secrets.</li>
+<li><strong>The Kit manifest</strong> for delivery forms. A manifest lists the forms a Kit ships in, such as a container image, a native binary or Wasm. The sketch needs each form keyed by form, operating system and architecture, next to shared asset digests. Whether the manifest already carries that has not been checked.</li>
+<li><strong>A consent and capability grammar</strong> for surface and input-grab grants. The plan is to design one grammar before the next breaking Identity Kit release, so these grants do not become a second format. It is not designed.</li>
+<li><strong>Identity Kit</strong> for household members as players, <strong>Application Kit</strong> for live game state, and <strong>Fabric Kit</strong> for rooms over the local network.</li>
+</ul>
+<h2 id="a-mobile-host-shell">A mobile host shell</h2>
+<p>The same Rung 1 bundle and the same Cartridge are meant to run in a mobile host shell. The sketch assumes some mobile platforms refuse downloaded native code. That assumption has not been verified here.</p>
+<p>Heavy native games would reach a phone by being streamed from a household machine, not by running on it. The mobile host shell stays outside the desktop's trusted compositor, Casement.</p>
+<h2 id="what-the-two-spikes-found">What the two spikes found</h2>
+<p><strong>S1 (shell library).</strong> The idea survived. A library with no window system, behind a painter interface, passed the same 68 tests before and after. Six rendered pictures were byte-identical, an 83-line example hosted a real Wasm app with a text painter, and the files another component pins were unchanged. The result stayed on a local branch. The dependency swap in the host crate was never compiled, and nothing Linux-only was run. The painter interface is still 2D and pixel-based.</p>
+<p><strong>E1 (Wasm with GPU access).</strong> The spike ran an existing open-source host and its verdict was to prototype further and not adopt it now. The compute example was correct. One drawing example failed on its first frame in three of six runs, and another showed a black window. The host sets no limits on guest memory, time or GPU work, and all guests share one process. Real engines were not run.</p>
+<h2 id="what-is-staged-for-later-lines">What is staged for later lines</h2>
+<p>The order below is the current plan and can change.</p>
+<ol>
+<li>Design the non-audio parts, the Cartridge host API and the Fat CAS Manifest, with a research spike for the Cartridge runner on desktop and mobile.</li>
+<li>Build the sound part after the audio layer exists, then saves and sessions on the Kits they use.</li>
+<li>Specify the surface and input-grab contract together with cross-machine input consent. Build it when Casement runs as the compositor.</li>
+<li>Optionally add a first Rung 3 shell once a real consumer exists, and a hardened Wasm GPU host.</li>
+<li>Freeze the Cartridge and manifest formats with the other public formats before the first public release.</li>
+</ol>
+<h2 id="what-is-not-decided">What is not decided</h2>
+<ul>
+<li>Whether this becomes a registered Kit, and how it fits the one-Kit rule (<strong>OPEN</strong>).</li>
+<li>The name. "Game Kit" is a working name until clearance.</li>
+<li>The Cartridge host API: what the scene, sprite, mesh, audio and input surface contains.</li>
+<li>The consent grammar for surface and input-grab grants.</li>
+<li>How a third-party native game is trusted. Container delivery has no device passthrough today.</li>
+<li>Where the Wasm session server lives: in Casement's repository or in Application Kit.</li>
+<li>The conflict policy for saves.</li>
+<li>Whether the Wasm GPU path is ever adopted.</li>
+</ul>
+<h2 id="next">Next</h2>
+<p><a href="04-kits.html">4. Kits</a> · <a href="15-roadmap.html">15. Roadmap</a></p>
+<div class="pager"><a href="40-work-strip-kit.html" rel="prev">← Work Strip Kit</a><a href="90-glossary.html" rel="next">Glossary →</a></div>
+<footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
+</main></div>
+<script src="assets/site.js" defer></script>
+</body></html>

@@ -11,11 +11,11 @@ title: "12. Building on BenixOS"
 
 | Kind | Delivered as | State |
 |---|---|---|
-| **A container** | An OCI image, named in the executor's allow list | **Built**: the Venue executor runs it under local policy; live on four Linux nodes |
+| **A container** | An OCI image, named in the executor's allow list | **Built**: the Venue executor runs it under local policy. The four Linux nodes of the live cluster run the executor and report Ready |
 | **A Kit service** | A native binary described by a `kit.toml`, started by `benix serve` | **Built** for Linux (Ubuntu 24.04 only). Not shown running as a service on the live cluster. The kernel starts a Kit from `owner` or `dev` on the operator's word, or from BenixOS or a fork through a signed lock; there is no install path for anyone else's |
 | **A Wasm app** | One component, installed on one host by an owner-signed order (`benix app`), with a per-device list of who may open it | **Built**: twelve signed apps installed on one node (recorded by a person's written sign-off) |
 | **A binary, through the distribution mechanism** | A signed artifact, only if the operator allows | **Partial**: a prototype with throwaway keys ([Distribution](09-distribution.html)) |
-| **A service behind the gateway** | A glue plus the upstream service | **Built**, outside Venue; not re-checked on the current cluster ([Gateway](08-gateway-and-services.html)) |
+| **A service behind the gateway** | A glue plus the upstream service | **Built**, outside Venue and outside the release 0.2 exit check ([Gateway](08-gateway-and-services.html)) |
 
 A workload's language is not the OS's concern. The OS runs it.
 
@@ -28,7 +28,7 @@ What its main branch holds today:
 - **A manifest parser.** An application's `app.json` is read for a reverse-DNS id, a name, a version, the list of Kits it uses, an environment prefix and a Venue mode. It does not read capability declarations yet.
 - **`SyncedStore`**, in Rust and in Dart with the same wire shape: key-value state with compare-and-swap writes, prefix watches, snapshots and catch-up from a sequence number. It keeps its state in memory and in snapshot files; it does not sit on Storage Kit yet.
 - **The `app` Kit service**, `benixos-app`, with a `kit.toml`. It answers the mandatory Kit service operations plus `app.status` and `app.validate`, and it asks for a Storage Kit partition, `household/shared`. The entry hash in its `kit.toml` is a placeholder until the binary is packaged.
-- **A work runtime.** A worker daemon reachable over TCP or a Unix socket, an executor backed by Venue that moves work to another worker if one dies mid-run, and a transport adapter shaped like Hearth topics over a pluggable link (it does not depend on Fabric Kit itself).
+- **A work runtime.** A worker daemon reachable over TCP or a Unix socket, with no authentication of its own (it must be bound to loopback or a restricted socket), an executor backed by Venue that moves work to another worker if one dies mid-run, and a transport adapter shaped like Hearth topics over a pluggable link (it does not depend on Fabric Kit itself).
 
 The repository is private, and its README still describes the earlier Kit.
 

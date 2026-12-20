@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3. Hearth · The BenixOS Book</title>
-<meta name="description" content="Partial. The wire spec is public. The v0 subset (sessions, pub/sub, presence digest) is implemented in the hub, Fabric Kit and Message Kit, and sealed payloads are in production use. The conformance s">
+<meta name="description" content="Partial. The wire spec is public. The v0 subset (sessions, pub/sub, presence digest) is implemented by Fabric Kit, the client SDK, and by a reference hub. Message Kit implements the base layer: the en">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,12 +14,14 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html" aria-current="page">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html" aria-current="page">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="3-hearth">3. Hearth</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p><strong>Partial.</strong> The wire spec is public. The v0 subset (sessions, pub/sub, presence digest) is implemented in the hub, Fabric Kit and Message Kit, and sealed payloads are in production use. <strong>The conformance suite does not exist.</strong></p>
+<p><strong>Partial.</strong> The wire spec is public. The v0 subset (sessions, pub/sub, presence digest) is implemented by Fabric Kit, the client SDK, and by a reference hub. Message Kit implements the base layer: the envelope, tags and the T/R/D grammar. Message Kit 0.2.0 and Fabric Kit 0.1.1 are on crates.io.</p>
+<p><strong>Sealing is Partial.</strong> Sealing under a household content key is implemented in Fabric Kit. Per-resource keys and content-key rotation are specified and not implemented. The capability-grant model is specified; Fabric Kit holds only a stub declaration type for it. Its <code>ContentKeyGrant</code> wraps a content key for one device and is not a capability grant.</p>
+<p><strong>There is no Hearth conformance suite.</strong> Message Kit carries golden wire vectors for its own envelope code; that tests one crate, not an independent implementation.</p>
 </div>
 
 <p>Hearth is the wire contract between nodes. It is tier-agnostic. BenixOS depends on it; it never depends on BenixOS.</p>
@@ -83,13 +85,14 @@
 </tr>
 </tbody>
 </table></div>
-<p>A message is <strong>one envelope end to end</strong>. Crossing the box boundary swaps only the transport: a Unix socket on the device, a WebSocket to the hub.</p>
+<p>A message is <strong>one envelope end to end</strong>. Crossing the box boundary swaps only the transport: a Unix socket on the device, a WebSocket to the hub. Message Kit's local bus runs over <code>AF_UNIX SOCK_SEQPACKET</code> on Linux and Android, and over a length-prefixed <code>AF_UNIX SOCK_STREAM</code> backend on macOS and other Unix systems. On Windows only the wire layer builds, and the local bus returns an unsupported error.</p>
 <h2 id="transport">Transport</h2>
 <ul>
 <li>WebSocket with a versioned subprotocol string.</li>
 <li>One Protobuf <code>Envelope</code> per binary frame.</li>
 <li>Maximum message size <strong>1 MiB</strong>. Larger payloads go out of band.</li>
 <li>Timestamps are <strong>unix milliseconds, UTC</strong>.</li>
+<li>The schema package name and the WebSocket subprotocol string still carry an earlier name. Renaming either is a coordinated, breaking wire change, and it is not done.</li>
 </ul>
 <h2 id="session-lifecycle">Session lifecycle</h2>
 <ol>
@@ -129,10 +132,11 @@
 </tr>
 <tr>
 <td><strong>Sealing</strong></td>
-<td>End-to-end encrypted payloads and a capability-grant model</td>
+<td>End-to-end encrypted payloads under a household content key (implemented in Fabric Kit), and a capability-grant model (specified; not implemented in Fabric Kit)</td>
 </tr>
 </tbody>
 </table></div>
+<p>The spec's own status note records one gap in the reference hub, as checked against its source on 27 October 2026: the reference hub has no handler for <code>TUnsubscribe</code>, which the schema defines, and answers it with an unknown-message-type error. It also records, from a check on 11 November 2026, that the reference hub does not echo the <code>quickring.v1</code> subprotocol and that Fabric Kit does not offer it. Fabric Kit's current source still does not.</p>
 <h3 id="what-the-hub-can-and-cannot-do-to-the-roster">What the hub can and cannot do to the roster</h3>
 <ul>
 <li>It <strong>can</strong> withhold an entry or the whole roster, serve a stale entry, delay, reorder or refuse, and observe which device asked about which.</li>
@@ -147,6 +151,7 @@
 <li><strong>Handles never cross the remote boundary.</strong> Over Hearth a handle means capability plus route plus lease, resolved again on the far side.</li>
 <li><strong>Placements and invokes are sealed off the LAN</strong>, with the registry's signature inside the sealed payload.</li>
 </ul>
+<p><strong>Release 0.2 does not implement this clause for placement.</strong> The Venue executor talks plain HTTP to the registry, over a mutual-TLS tunnel between machines, and no placement or invoke travels over Hearth. The one thing Venue does publish over Hearth is read-only: a separate exporter, <code>benix-venue-exporter</code>, serves the node, workload and expose lists to an allow-listed paired device, sealed under the household content key. It is not part of the executor path (<a href="06-venue.html">Venue</a>).</p>
 <h2 id="next">Next</h2>
 <p><a href="04-kits.html">4. Kits</a></p>
 <div class="pager"><a href="02-architecture.html" rel="prev">← 2. Architecture</a><a href="04-kits.html" rel="next">4. Kits →</a></div>

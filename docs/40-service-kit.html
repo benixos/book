@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Kit · The BenixOS Book</title>
+<meta name="description" content="Part of 4. Kits.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="The BenixOS Book">
+<meta property="og:title" content="Service Kit · The BenixOS Book">
+<meta property="og:image" content="https://benixos.com/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html" aria-current="page">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<main>
+<h1 id="service-kit">Service Kit</h1>
+<p>Part of <a href="04-kits.html">4. Kits</a>.</p>
+<div class="callout callout-info">
+<p class="callout-title">State</p>
+<p><strong>alpha.</strong> A small library exists and is tested. Metrics export is not yet wired to an endpoint.</p>
+</div>
+
+<h2 id="what-it-is">What it is</h2>
+<p>Service Kit is an <code>axum</code> and <code>tower</code> foundation for Rust HTTP services. It collects the parts every such service repeats: an app builder, a structured error type, a default middleware stack, layered configuration, structured tracing, and graceful shutdown.</p>
+<p>The Kit registry also lists metrics and an audit trail as its scope. Of those, the metrics dependency is present and the audit trail is not in the code.</p>
+<h2 id="service">Service</h2>
+<p><strong>Library only, no service.</strong> No <code>kit.toml</code> and no service binary were found in this Kit's repository, so it has no role and no <code>benixos.&lt;role&gt;/&lt;major&gt;</code> op group.</p>
+<p>It builds services that bind their own HTTP listener. A Kit service under the kernel receives a pre-opened endpoint and binds no socket, so this library is for services outside that contract. See <a href="04-kits.html">One Kit, one service, one binary</a>.</p>
+<h2 id="depends-on-and-used-by">Depends on and used by</h2>
+<p><strong>Depends on:</strong> no other Kit.</p>
+<p><strong>Used by:</strong> no Kit in the Kit registry declares it as a dependency.</p>
+<h2 id="what-exists-and-what-does-not">What exists and what does not</h2>
+<p><strong>Exists</strong></p>
+<ul>
+<li><code>AppBuilder</code>, <code>AppError</code>, the default middleware stack, layered config loading, <code>observability::init</code> and <code>run</code> with graceful shutdown.</li>
+</ul>
+<p><strong>Does not exist yet</strong></p>
+<ul>
+<li>A Prometheus endpoint: the metrics crates are dependencies, but nothing serves them yet.</li>
+<li>An audit trail.</li>
+<li>A stable API.</li>
+</ul>
+<h2 id="source">Source</h2>
+<p>Public repository <code>service-kit</code>. Published on crates.io as <a href="https://crates.io/crates/slashbuilder-service-kit"><code>slashbuilder-service-kit</code></a>, version 0.1.0.</p>
+<div class="pager"><a href="40-mold-kit.html" rel="prev">← Mold Kit</a><a href="40-spec-kit.html" rel="next">Spec Kit →</a></div>
+<footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
+</main></div>
+<script src="assets/site.js" defer></script>
+</body></html>

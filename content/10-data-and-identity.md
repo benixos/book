@@ -23,7 +23,7 @@ A content-addressed binary storage engine:
 
 The address of record is `(partition_id, content_id)`. Partitions are created explicitly. The interface is locked and gated by a conformance suite in CI. It is pre-1.0, and a breaking change bumps the minor version. The latest published release is 0.2.1.
 
-**Merged, not released:** an encrypted store, in a `d1` module on the main branch: encrypted blocks, signed mutable heads and a printed recovery card. It is additive. The packfile format is still v3, and the published release does not contain the module. Its end-to-end tests pass.
+**Merged, not released:** a `d1` module on the main branch with encrypted blocks, signed mutable heads and a printed recovery card. It is additive. The packfile format is still v3, and the published release does not contain the module.
 
 **Not yet:** a v4 on-disk format with a key-and-encryption seam, which is in design, and tiered or cached block storage.
 
@@ -52,9 +52,9 @@ A capability-token library with an offline verifier: the owner-rooted, attenuabl
 
 ### Not yet built
 
-- The **authorization engine**. Identity Kit is the client side only.
-- The **identity service** behind the household client. Two of its routes, creating a child account and emancipation, answer "not yet supported".
-- The **owner's account log**, which the node pins at claim, is a proposed format (not re-checked).
+- The **authorization engine** is not part of Identity Kit, which is the client side only.
+- The **identity service** behind the household client is not part of the Kit. Two of its routes, creating a child account and emancipation, answer "not yet supported".
+- The **owner's account log**, which the node pins at claim, is a proposed format.
 
 ## Next
 

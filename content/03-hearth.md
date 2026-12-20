@@ -7,7 +7,7 @@ title: "3. Hearth"
 > [!info] State
 > **Partial.** The wire spec is public. The v0 subset (sessions, pub/sub, presence digest) is implemented by Fabric Kit, the client SDK, and by a reference hub. Message Kit implements the base layer: the envelope, tags and the T/R/D grammar. Message Kit 0.2.0 and Fabric Kit 0.1.1 are on crates.io.
 >
-> **Sealing is Partial.** Sealing under a household content key is implemented in Fabric Kit. Per-resource keys and key rotation are specified and not implemented. The capability-grant model is specified, and Fabric Kit does not implement it.
+> **Sealing is Partial.** Sealing under a household content key is implemented in Fabric Kit. Per-resource keys and content-key rotation are specified and not implemented. The capability-grant model is specified; Fabric Kit holds only a stub declaration type for it. Its `ContentKeyGrant` wraps a content key for one device and is not a capability grant.
 >
 > **There is no Hearth conformance suite.** Message Kit carries golden wire vectors for its own envelope code; that tests one crate, not an independent implementation.
 
@@ -41,7 +41,7 @@ There is no fourth category.
 | **Base** | The envelope, tags, the T/R/D grammar, `RError`, addressing | Message Kit |
 | **Fabric** | Sessions, pub/sub, pairing, presence, offline catch-up, end-to-end encryption | The hub, and Fabric Kit as the client SDK |
 
-A message is **one envelope end to end**. Crossing the box boundary swaps only the transport: a Unix socket on the device, a WebSocket to the hub. Message Kit's local bus runs on Linux and Android; on other hosts it builds and reports itself unsupported.
+A message is **one envelope end to end**. Crossing the box boundary swaps only the transport: a Unix socket on the device, a WebSocket to the hub. Message Kit's local bus runs over `AF_UNIX SOCK_SEQPACKET` on Linux and Android, and over a length-prefixed `AF_UNIX SOCK_STREAM` backend on macOS and other Unix systems. On Windows only the wire layer builds, and the local bus returns an unsupported error.
 
 ## Transport
 
@@ -69,7 +69,7 @@ A message is **one envelope end to end**. Crossing the box boundary swaps only t
 | **Roster** | Devices read the household roster and verify its attestations in a fixed order |
 | **Sealing** | End-to-end encrypted payloads under a household content key (implemented in Fabric Kit), and a capability-grant model (specified; not implemented in Fabric Kit) |
 
-The spec's own status note records one gap in the reference hub, as checked against its source on 27 October 2026: the reference hub has no handler for `TUnsubscribe`, which the schema defines, and answers it with an unknown-message-type error. It also records, from a check on 11 November 2026, that neither reference implementation yet offers the subprotocol string. Fabric Kit's current source still does not.
+The spec's own status note records one gap in the reference hub, as checked against its source on 27 October 2026: the reference hub has no handler for `TUnsubscribe`, which the schema defines, and answers it with an unknown-message-type error. It also records, from a check on 11 November 2026, that the reference hub does not echo the `quickring.v1` subprotocol and that Fabric Kit does not offer it. Fabric Kit's current source still does not.
 
 ### What the hub can and cannot do to the roster
 
@@ -87,7 +87,7 @@ The node contract adds one Hearth clause: a node must speak Hearth v1, prove pos
 - **Handles never cross the remote boundary.** Over Hearth a handle means capability plus route plus lease, resolved again on the far side.
 - **Placements and invokes are sealed off the LAN**, with the registry's signature inside the sealed payload.
 
-**Release 0.2 does not implement this clause.** The Venue executor talks plain HTTP to the registry, over a mutual-TLS tunnel between machines, and Venue publishes nothing over Hearth ([Venue](06-venue.html)).
+**Release 0.2 does not implement this clause for placement.** The Venue executor talks plain HTTP to the registry, over a mutual-TLS tunnel between machines, and no placement or invoke travels over Hearth. The one thing Venue does publish over Hearth is read-only: a separate exporter, `benix-venue-exporter`, serves the node, workload and expose lists to an allow-listed paired device, sealed under the household content key. It is not part of the executor path ([Venue](06-venue.html)).
 
 ## Next
 

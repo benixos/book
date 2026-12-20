@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application Kit · The BenixOS Book</title>
+<meta name="description" content="Part of 4. Kits.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="The BenixOS Book">
+<meta property="og:title" content="Application Kit · The BenixOS Book">
+<meta property="og:image" content="https://benixos.com/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html" aria-current="page">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<main>
+<h1 id="application-kit">Application Kit</h1>
+<p>Part of <a href="04-kits.html">4. Kits</a>.</p>
+<div class="callout callout-info">
+<p class="callout-title">State</p>
+<p><strong>alpha.</strong> The application runtime, a replicated key-value store, and a <code>kit.toml</code> with a service entry point exist on the main branch. The service is not shown running under the kernel on the live cluster.</p>
+</div>
+
+<h2 id="what-it-is">What it is</h2>
+<p>Application Kit owns the application side of BenixOS: the application manifest (<code>app.json</code>: an id, a version, and the opt-in Kits an app declares), resolution of an app's directories and settings with test and scratch modes, a presence roster, a Venue session, and <code>SyncedStore</code>, a replicated key-value store with compare-and-set revisions, change watches, snapshots and multi-device replication.</p>
+<p>It succeeds App Context Kit, which is retired. One specification and shared conformance fixtures are checked by a Dart and a Rust implementation.</p>
+<h2 id="service">Service</h2>
+<p><strong>Role <code>application</code>.</strong> Service binary <code>benixos-app</code>, built from this repository, with a <code>kit.toml</code> at the repository root. Hearth service <code>benixos.application/1</code>; it provides <code>application@1</code> and requires <code>storage@1</code>.</p>
+<p>It answers the five mandatory ops (<code>describe</code>, <code>health</code>, <code>doctor.list</code>, <code>doctor.run</code>, <code>shutdown</code>) and two of its own: <code>app.status</code> and <code>app.validate</code>. It reads the endpoint the kernel hands it (<code>BENIX_ENDPOINT_FD=3</code>) ; the service binary opens no listening socket. The library beside it still contains older networking code that the service does not use. The manifest's binary digest is a placeholder to be filled at package time.</p>
+<p>The <code>benix app</code> verb in release 0.2 runs the earlier standalone tool, not this service.</p>
+<h2 id="depends-on-and-used-by">Depends on and used by</h2>
+<p><strong>Depends on:</strong> no other Kit as a required crate. A <code>remote</code> feature, on by default, depends on <a href="40-venue-kit.html">Venue Kit</a> by a local path. Standalone spike crates in the repository depend on <a href="40-fabric-kit.html">Fabric Kit</a>, <a href="40-message-kit.html">Message Kit</a>, <a href="40-storage-kit.html">Storage Kit</a> and <a href="40-identity-kit.html">Identity Kit</a>. The service manifest requires the <code>storage</code> profile.</p>
+<p><strong>Used by:</strong> the demo applications in the repository.</p>
+<h2 id="what-exists-and-what-does-not">What exists and what does not</h2>
+<p><strong>Exists</strong></p>
+<ul>
+<li>The manifest, resolution and settings rules, checked by shared fixtures in Dart and Rust.</li>
+<li><code>SyncedStore</code> in both languages, with tests.</li>
+<li>In-memory and worker-executor Hearth adapters in the crate, and a separate spike crate that uses Fabric Kit.</li>
+<li>The service entry point, with tests of the service contract.</li>
+</ul>
+<p><strong>Does not exist yet</strong></p>
+<ul>
+<li>A rewritten README and crate name: the repository still describes and names the earlier App Context Kit.</li>
+<li><code>SyncedStore</code> on top of Storage Kit.</li>
+<li>Taking over the existing application-server process: the Kit registry leaves that decision to a later line.</li>
+<li>Capability declarations in the manifest: the Kit registry names them, and this page did not find them in the code.</li>
+</ul>
+<h2 id="source">Source</h2>
+<p>Repository <code>application-kit</code>: not yet public. Not published on crates.io. The earlier App Context Kit is published as <code>slashbuilder-app-context-kit</code>, version 0.1.0.</p>
+<div class="pager"><a href="15-roadmap.html" rel="prev">← 15. Roadmap</a><a href="40-errand-kit.html" rel="next">Errand Kit →</a></div>
+<footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
+</main></div>
+<script src="assets/site.js" defer></script>
+</body></html>

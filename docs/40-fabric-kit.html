@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabric Kit · The BenixOS Book</title>
+<meta name="description" content="Part of 4. Kits.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="The BenixOS Book">
+<meta property="og:title" content="Fabric Kit · The BenixOS Book">
+<meta property="og:image" content="https://benixos.com/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html" aria-current="page">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<main>
+<h1 id="fabric-kit">Fabric Kit</h1>
+<p>Part of <a href="04-kits.html">4. Kits</a>.</p>
+<div class="callout callout-info">
+<p class="callout-title">State</p>
+<p><strong>pre-release.</strong> Published on crates.io. The client library for the Hearth hub exists and has had several rounds of security review. It has not been audited by a third party.</p>
+</div>
+
+<h2 id="what-it-is">What it is</h2>
+<p>Fabric Kit is the Rust client for Hearth. An application uses it to connect to a hub over WebSocket and complete the handshake, publish and subscribe to topics, pair devices, verify the household roster, and seal and open end-to-end encrypted payloads.</p>
+<p>It does not define the protocol, which is specified separately, and it does not include the hub. It takes its wire types from <a href="40-message-kit.html">Message Kit</a>. See <a href="03-hearth.html">Hearth</a>.</p>
+<h2 id="service">Service</h2>
+<p><strong>Planned: linked into the kernel.</strong> Under the <a href="04-kits.html#one-kit-one-service-one-binary">One Kit, one service, one binary</a>, Hearth (Message Kit and Fabric Kit) is part of <code>benix serve</code> and is not a service of its own. This Kit has no <code>kit.toml</code>, no service binary and no <code>benixos.&lt;role&gt;/&lt;major&gt;</code> op group, and none was found in its repository.</p>
+<p>In the 0.2 code the Hearth host and device binaries in the BenixOS repository depend on the published crate. The <code>benix</code> crates themselves do not yet depend on it.</p>
+<h2 id="depends-on-and-used-by">Depends on and used by</h2>
+<p><strong>Depends on:</strong> <a href="40-message-kit.html">Message Kit</a>, which owns the one canonical copy of the wire types.</p>
+<p><strong>Used by:</strong> the Hearth host and device binaries in the BenixOS repository, the gateway, and Application Kit's Hearth integration crate. By the rule above, the kernel as well.</p>
+<h2 id="what-exists-and-what-does-not">What exists and what does not</h2>
+<p><strong>Exists</strong></p>
+<ul>
+<li>A tag-correlated publish and subscribe client over WebSocket, with the public web roots or a pinned household CA.</li>
+<li>Device pairing, the roster verifier, sender authentication for sealed frames, and a pin store for device keys.</li>
+<li>Key wrapping with HPKE and payload sealing with XChaCha20-Poly1305.</li>
+<li>Golden wire vectors and an end-to-end encrypted messaging test.</li>
+</ul>
+<p><strong>Does not exist yet</strong></p>
+<ul>
+<li>A third-party audit.</li>
+<li>A refusal of plain <code>ws://</code> to remote hosts when no pinned CA is configured: it is accepted today, and the token then travels unencrypted. Use <code>wss://</code>.</li>
+<li>A stable API. Breaking changes between 0.x minor versions are listed in the changelog.</li>
+<li>The <code>stream</code> module the Kit registry lists for this Kit: it is not on the repository's main branch.</li>
+</ul>
+<h2 id="source">Source</h2>
+<p>Public repository <code>fabric-kit</code>. Published on crates.io as <a href="https://crates.io/crates/slashbuilder-fabric-kit"><code>slashbuilder-fabric-kit</code></a>, version 0.1.1.</p>
+<div class="pager"><a href="40-errand-kit.html" rel="prev">← Errand Kit</a><a href="40-identity-kit.html" rel="next">Identity Kit →</a></div>
+<footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
+</main></div>
+<script src="assets/site.js" defer></script>
+</body></html>
