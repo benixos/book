@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2. Architecture · The BenixOS Book</title>
-<meta name="description" content="The layering is settled. The node runtime and placement path are Partial: they run on a live cluster as of release 0.2, but this chapter has not yet been re-checked against the benix kernel. The node ">
+<meta name="description" content="The layering is settled. The node runtime and the placement path are Partial: the benix kernel and the Venue executor are built, and the several-node link runs on a live cluster of four Linux nodes as">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -19,7 +19,7 @@
 <h1 id="2-architecture">2. Architecture</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p>The layering is settled. The node runtime and placement path are <strong>Partial</strong>: they run on a live cluster as of release 0.2, but this chapter has not yet been re-checked against the <code>benix</code> kernel. The node contract is <strong>Draft</strong>.</p>
+<p>The layering is settled. The node runtime and the placement path are <strong>Partial</strong>: the <code>benix</code> kernel and the Venue executor are built, and the several-node link runs on a live cluster of four Linux nodes as of release 0.2. Signed placements and owner-signed grants are <strong>not built</strong>. The node contract is <strong>Draft</strong>.</p>
 </div>
 
 <p><img alt="BenixOS system architecture" src="assets/benixos-system-architecture.svg" /></p>
@@ -55,12 +55,12 @@
 </tr>
 <tr>
 <td><strong>Node runtime</strong></td>
-<td><code>libbenix</code>, a container runtime, the local bus</td>
-<td>11</td>
+<td>The <code>benix</code> kernel and its native executor, the Venue executor and a container runtime, the local bus</td>
+<td>5, 6, 11</td>
 </tr>
 <tr>
 <td><strong>Hosts</strong></td>
-<td>DeviceNix, Ubuntu and Debian, macOS, Windows</td>
+<td>DeviceNix, Ubuntu, macOS, Windows</td>
 <td>11</td>
 </tr>
 <tr>
@@ -70,7 +70,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>Two things differ from a conventional stack. <strong>Hosts are plural:</strong> there is no single kernel at the bottom, only "any host that meets the node contract". And <strong>placement is its own concern:</strong> deciding which node runs a workload, and having that node independently decide whether to, is the distributed part.</p>
+<p>Since release 0.2 the node runtime has a kernel: <code>benix serve</code>, a user-space process that supervises Kit services and is the only <code>benix</code> verb that listens (<a href="06-venue.html">Venue</a>, <a href="11-hosts-and-devicenix.html">Hosts</a>). It runs on Ubuntu only.</p>
+<p>The Linux nodes of the live cluster have it in their package, but the package ships no service unit for it, so this chapter does not claim it supervises anything there. The kernel design names <code>libbenix</code>, a separate proof of concept, as its portable-primitives layer; the 0.2 kernel does not link it.</p>
+<p>Two things differ from a conventional stack. <strong>Hosts are plural:</strong> there is no single operating-system kernel at the bottom, only "any host that meets the node contract". And <strong>placement is its own concern:</strong> deciding which node runs a workload, and having that node independently decide whether to, is the distributed part.</p>
 <h2 id="three-planes">Three planes</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -124,8 +126,9 @@
 <li><strong>The hub</strong> carries sealed payloads. The seal proves only "some household device", so the registry's signature goes inside the sealed payload.</li>
 <li><strong>An identity provider</strong> authenticates a person to the consent step. It is never an input to a node's grant check.</li>
 </ul>
+<p><strong>The diagram shows the design.</strong> Signed placements and owner-signed grants are not built. Today the registry is trusted over an enrolled certificate and a token, and a node's local default-deny policy stands in for grants (<a href="07-grants-and-enforcement.html">Grants and enforcement</a>).</p>
 <h2 id="topology">Topology</h2>
-<p>The design for several nodes is a <strong>star</strong>: one registry host, an executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port.</p>
+<p>The several-node topology is a <strong>star</strong>, and it runs: one registry host, a Venue executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port. A live cluster of four Linux nodes uses it. A node's certificate must be listed on the registry, and the registry's certificate is pinned on each node. A certificate admits a machine; the node's token decides which node it speaks for (<a href="06-venue.html">Venue</a>).</p>
 <h2 id="next">Next</h2>
 <p><a href="03-hearth.html">3. Hearth</a></p>
 <div class="pager"><a href="01-what-benixos-is.html" rel="prev">← 1. What BenixOS is</a><a href="03-hearth.html" rel="next">3. Hearth →</a></div>

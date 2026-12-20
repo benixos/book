@@ -20,6 +20,7 @@
 <div class="callout callout-info">
 <p class="callout-title">State</p>
 <p><strong>Partial.</strong> A pre-beta prototype exists. It uses throwaway keys only, has not been audited, has never run against a hardware key, uses no TLS, and has no separate fetcher process.</p>
+<p>Release 0.2 did not change it, and its code was not re-run for 0.2. The signed app install, signed Kit lock and <code>.deb</code> package built in releases 0.1 and 0.2 are <strong>separate mechanisms</strong> (<a href="#not-this-mechanism">Not this mechanism</a>).</p>
 </div>
 
 <p>A <strong>distribution</strong> is a named bundle of services, for example a small household: media, home automation, a DNS filter. Think of it as an <strong>app store with a notary</strong>.</p>
@@ -123,14 +124,43 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="not-this-mechanism">Not this mechanism</h2>
+<p>Releases 0.1 and 0.2 built three other ways to get software onto a machine. The first two are signed and were written separately, with their own formats and keys. None of the three uses channels, the resolver, or the owner's SSH-key admissions described above, and none changes the limits below.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>What it does</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Signed app install</strong> (<code>benix app</code>)</td>
+<td>An owner signs one order, naming a host, an app and its hash. A small root helper on that host checks the signature and installs one Wasm app, or removes it. There is no channel and no lock</td>
+<td><strong>Built</strong>; twelve signed apps installed on one node, under a pinned key</td>
+</tr>
+<tr>
+<td><strong>Signed Kit lock</strong> (<code>benix serve</code>)</td>
+<td>An Ed25519-signed list of Kit digests, checked under a key the operator pinned, before the kernel starts a Kit from BenixOS or from a fork</td>
+<td><strong>Built</strong>; covers those two origins only</td>
+</tr>
+<tr>
+<td><strong>Package</strong> (<code>benix build</code>)</td>
+<td>Builds a <code>.deb</code> for Ubuntu. A separate project, a package repository for such packages, has its own signing keys and is early</td>
+<td><strong>Built</strong>; the package is installed on four Linux nodes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Put differently: a node can be given signed software today, but not through the seven steps above. Those seven steps remain a prototype.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
-<li><strong>Every key is a throwaway.</strong> Offline roots on hardware tokens and an owner key held on a device are not built.</li>
+<li><strong>Every key in this mechanism is a throwaway.</strong> Offline roots on hardware tokens and an owner key held on a device are not built.</li>
 <li><strong>There is no separate fetcher process</strong>, and the HTTP source is a test stub.</li>
 <li><strong>Runtime enforcement is not built.</strong> Nothing reads the admitted ceiling at run time.</li>
 <li><strong>Binary services run as the node's own user</strong>, without a sandbox.</li>
-<li><strong>Not yet exercised:</strong> more than one node, placement by Venue, and the real gateway and grants.</li>
-<li><strong>The node's own update</strong> (the agent and claim sit outside the distribution) has no channel.</li>
+<li><strong>Not yet exercised:</strong> more than one node, placement by Venue, and the real gateway and grants. The live cluster exercises several nodes and Venue placement, but with the mechanisms in the table above, not this one.</li>
+<li><strong>The node's own update</strong> (the agent and claim sit outside the distribution) has no channel. Release 0.2 updates the <code>benix</code> kernel through an operating-system package instead.</li>
 </ul>
 <h2 id="next">Next</h2>
 <p><a href="10-data-and-identity.html">10. Data and identity</a></p>

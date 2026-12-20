@@ -5,7 +5,7 @@ title: "2. Architecture"
 # 2. Architecture
 
 > [!info] State
-> The layering is settled. The node runtime and placement path are **Partial**: they run on a live cluster as of release 0.2, but this chapter has not yet been re-checked against the `benix` kernel. The node contract is **Draft**.
+> The layering is settled. The node runtime and the placement path are **Partial**: the `benix` kernel and the Venue executor are built, and the several-node link runs on a live cluster of four Linux nodes as of release 0.2. Signed placements and owner-signed grants are **not built**. The node contract is **Draft**.
 
 ![BenixOS system architecture](assets/benixos-system-architecture.svg)
 
@@ -17,11 +17,15 @@ title: "2. Architecture"
 | **Kits** | The framework layer: one Kit per domain | 4 |
 | **System servers** | The registry, the node agent, the gateway, glues, claim and discovery | 5, 6, 8 |
 | **Node contract and wire** | Hearth, namespace operations, the node contract, capability grants | 3, 7 |
-| **Node runtime** | `libbenix`, a container runtime, the local bus | 11 |
-| **Hosts** | DeviceNix, Ubuntu and Debian, macOS, Windows | 11 |
+| **Node runtime** | The `benix` kernel and its native executor, the Venue executor and a container runtime, the local bus | 5, 6, 11 |
+| **Hosts** | DeviceNix, Ubuntu, macOS, Windows | 11 |
 | **Hardware** | Single-board and AMD64 reference hardware, generic PCs and VMs | 11 |
 
-Two things differ from a conventional stack. **Hosts are plural:** there is no single kernel at the bottom, only "any host that meets the node contract". And **placement is its own concern:** deciding which node runs a workload, and having that node independently decide whether to, is the distributed part.
+Since release 0.2 the node runtime has a kernel: `benix serve`, a user-space process that supervises Kit services and is the only `benix` verb that listens ([Venue](06-venue.html), [Hosts](11-hosts-and-devicenix.html)). It runs on Ubuntu only.
+
+The Linux nodes of the live cluster have it in their package, but the package ships no service unit for it, so this chapter does not claim it supervises anything there. The kernel design names `libbenix`, a separate proof of concept, as its portable-primitives layer; the 0.2 kernel does not link it.
+
+Two things differ from a conventional stack. **Hosts are plural:** there is no single operating-system kernel at the bottom, only "any host that meets the node contract". And **placement is its own concern:** deciding which node runs a workload, and having that node independently decide whether to, is the distributed part.
 
 ## Three planes
 
@@ -58,9 +62,11 @@ flowchart LR
 - **The hub** carries sealed payloads. The seal proves only "some household device", so the registry's signature goes inside the sealed payload.
 - **An identity provider** authenticates a person to the consent step. It is never an input to a node's grant check.
 
+**The diagram shows the design.** Signed placements and owner-signed grants are not built. Today the registry is trusted over an enrolled certificate and a token, and a node's local default-deny policy stands in for grants ([Grants and enforcement](07-grants-and-enforcement.html)).
+
 ## Topology
 
-The design for several nodes is a **star**: one registry host, an executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port.
+The several-node topology is a **star**, and it runs: one registry host, a Venue executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port. A live cluster of four Linux nodes uses it. A node's certificate must be listed on the registry, and the registry's certificate is pinned on each node. A certificate admits a machine; the node's token decides which node it speaks for ([Venue](06-venue.html)).
 
 ## Next
 
