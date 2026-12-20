@@ -5,11 +5,11 @@ title: "Game Kit (sketch)"
 # Game Kit (sketch)
 
 > [!info] State
-> **Draft.** A written sketch of what a Game Kit could be, with no code behind it. It is **not a registered Kit**: it has no entry in the Kit registry ([Kits](04-kits.html)) and no published code.
+> **Planned, and very early.** This page records an idea so we can plan around it. It is **not a design** and **not a commitment**: it may change shape, change name or be dropped. There is no Game Kit code, it is **not a registered Kit**, and it has no entry in the Kit registry ([Kits](04-kits.html)).
 >
 > A **sketch** is a set of names and boundaries on paper. A **spike** is a small experiment run once, on one machine. Two spikes have been run; neither built a Game Kit.
 >
-> The Cartridge host API, the Fat CAS Manifest, the surface and input-grab contract, and the sound part are each **Planned**. Nothing here is a commitment.
+> Every part below is **Planned**: the Cartridge host API, the Fat CAS Manifest, the surface and input-grab contract, and the sound part.
 
 ## The problem
 
@@ -24,7 +24,7 @@ An earlier idea was that every game builds its own shell. The sketch replaces it
 | Rung | For | How it runs |
 |---|---|---|
 | **1** | Puzzle, card, board and casual games; viewers; ordinary apps | Wasm, hosted by Application Kit and painted by the stock shell. No extra privilege |
-| **2** | Games and spatial apps with their own renderer and raw input | A normal native app that asks the compositor for a local GPU surface and an input grab. The compositor can take both back at any time |
+| **2** | Games and spatial apps with their own renderer and raw input | A normal native app that asks Casement for a local GPU surface and an input grab. Casement can take both back at any time |
 | **3** | A real alternative shell, such as a living-room gamepad shell or a kiosk | A thin program over the shell-host library. It needs an owner-signed admission, which is not designed yet |
 
 **Rung 1.5, Cartridge.** A game ships one portable Wasm module plus its shared assets. A trusted runner, compiled once for each platform by the platform's maintainers, runs it. The runner uses the platform's own graphics and audio and takes input as actions. The sketch gives the runner the job of enforcing memory and frame budgets. Neither spike tested such a runner.
@@ -37,19 +37,19 @@ The sketch assumes most of a game's bytes are assets, not code. That has not bee
 
 **Not planned.**
 - A single fat native binary. Each operating system has its own executable format, and none of them gives one file a loader for every other system.
-- A Windows executable format as a native BenixOS game format. Running existing Windows games through a compatibility layer is a separate, planned item.
+- A Windows executable format as a native BenixOS game format.
 - A game-engine Kit, a general state Kit, or extra sub-Kits split out of the shell.
 - Adopting a Wasm GPU standard now. See the spike results.
 
-## The compositor and the shell
+## Casement and the shell
 
-The compositor stays a server and is not a Kit. Shell logic that needs no window system is extracted as an internal `shell-host` library inside the compositor's own repository. A painter interface separates laying out a scene from drawing it, so a second shell can supply its own painter.
+Casement is the compositor and shell server. It stays a server and is not a Kit. Shell logic that needs no window system is extracted as an internal `shell-host` library inside Casement's own repository. A painter interface separates laying out a scene from drawing it, so a second shell can supply its own painter.
 
-The compositor remains the only authority for focus, the system key chord and trusted consent dialogs. A game never draws a consent dialog.
+Casement remains the only authority for focus, the system key chord and trusted consent dialogs. A game never draws a consent dialog.
 
 A Rung 2 game may embed `shell-host` only in a permanently reduced-trust overlay mode. In that mode it cannot draw consent dialogs, hold signing keys or grant capabilities.
 
-The revocable grab is only real once the compositor owns the screen. Today the shell runs as an ordinary window under another desktop, which is not a full-trust mode. Our own compositor is a later line on the [Roadmap](15-roadmap.html).
+The revocable grab is only real once Casement owns the screen. Today Casement runs as an ordinary window under another desktop, which is not a full-trust mode. Casement as a full compositor is a later line on the [Roadmap](15-roadmap.html).
 
 ## The one-Kit rule
 
@@ -68,7 +68,7 @@ The Kit rule is one Kit, one service role, one binary. The sketch describes the 
 
 The same Rung 1 bundle and the same Cartridge are meant to run in a mobile host shell. The sketch assumes some mobile platforms refuse downloaded native code. That assumption has not been verified here.
 
-Heavy native games would reach a phone by being streamed from a household machine, not by running on it. The mobile host shell stays outside the desktop's trusted compositor.
+Heavy native games would reach a phone by being streamed from a household machine, not by running on it. The mobile host shell stays outside the desktop's trusted compositor, Casement.
 
 ## What the two spikes found
 
@@ -82,7 +82,7 @@ The order below is the current plan and can change.
 
 1. Design the non-audio parts, the Cartridge host API and the Fat CAS Manifest, with a research spike for the Cartridge runner on desktop and mobile.
 2. Build the sound part after the audio layer exists, then saves and sessions on the Kits they use.
-3. Specify the surface and input-grab contract together with cross-machine input consent. Build it when our own compositor lands.
+3. Specify the surface and input-grab contract together with cross-machine input consent. Build it when Casement runs as the compositor.
 4. Optionally add a first Rung 3 shell once a real consumer exists, and a hardened Wasm GPU host.
 5. Freeze the Cartridge and manifest formats with the other public formats before the first public release.
 
@@ -93,7 +93,7 @@ The order below is the current plan and can change.
 - The Cartridge host API: what the scene, sprite, mesh, audio and input surface contains.
 - The consent grammar for surface and input-grab grants.
 - How a third-party native game is trusted. Container delivery has no device passthrough today.
-- Where the Wasm session server lives: in the compositor's repository or in Application Kit.
+- Where the Wasm session server lives: in Casement's repository or in Application Kit.
 - The conflict policy for saves.
 - Whether the Wasm GPU path is ever adopted.
 
