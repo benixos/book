@@ -71,7 +71,7 @@
 </tbody>
 </table></div>
 <p>Since release 0.2 the node runtime has a kernel: <code>benix serve</code>, a user-space process that supervises Kit services and is the only <code>benix</code> verb that listens (<a href="06-venue.html">Venue</a>, <a href="11-hosts-and-devicenix.html">Hosts</a>). It runs on Ubuntu only.</p>
-<p>The Linux nodes of the live cluster have it in their package, but the package ships no service unit for it, so this chapter does not claim it supervises anything there. The kernel design names <code>libbenix</code>, a separate proof of concept, as its portable-primitives layer; the 0.2 kernel does not link it.</p>
+<p>The Linux nodes of the live cluster have it in their package, but the package ships no service unit for it, so this chapter does not claim it supervises anything there. The kernel design names <code>libbenix</code>, in a separate repository, as its portable-primitives layer; the 0.2 kernel does not link it.</p>
 <p>Two things differ from a conventional stack. <strong>Hosts are plural:</strong> there is no single operating-system kernel at the bottom, only "any host that meets the node contract". And <strong>placement is its own concern:</strong> deciding which node runs a workload, and having that node independently decide whether to, is the distributed part.</p>
 <h2 id="three-planes">Three planes</h2>
 <div class="tablewrap"><table>
@@ -126,9 +126,9 @@
 <li><strong>The hub</strong> carries sealed payloads. The seal proves only "some household device", so the registry's signature goes inside the sealed payload.</li>
 <li><strong>An identity provider</strong> authenticates a person to the consent step. It is never an input to a node's grant check.</li>
 </ul>
-<p><strong>The diagram shows the design.</strong> Signed placements and owner-signed grants are not built. Today the registry is trusted over an enrolled certificate and a token, and a node's local default-deny policy stands in for grants (<a href="07-grants-and-enforcement.html">Grants and enforcement</a>).</p>
+<p><strong>The diagram shows the design.</strong> Signed placements and owner-signed capability grants are not built to the node contract (a signed app order carries a per-device allow list for one app on one host). Today the registry is trusted over an enrolled certificate and a token, and a node's local default-deny policy stands in for grants (<a href="07-grants-and-enforcement.html">Grants and enforcement</a>).</p>
 <h2 id="topology">Topology</h2>
-<p>The several-node topology is a <strong>star</strong>, and it runs: one registry host, a Venue executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port. A live cluster of four Linux nodes uses it. A node's certificate must be listed on the registry, and the registry's certificate is pinned on each node. A certificate admits a machine; the node's token decides which node it speaks for (<a href="06-venue.html">Venue</a>).</p>
+<p>For the Venue link, the several-node topology is a <strong>star</strong>, and it runs: one registry host, a Venue executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port. A live cluster of four Linux nodes uses it. A node's certificate must be listed on the registry, and the registry's certificate is pinned on each node. A certificate admits a machine; the node's token decides which node it speaks for (<a href="06-venue.html">Venue</a>).</p>
 <h2 id="next">Next</h2>
 <p><a href="03-hearth.html">3. Hearth</a></p>
 <div class="pager"><a href="01-what-benixos-is.html" rel="prev">← 1. What BenixOS is</a><a href="03-hearth.html" rel="next">3. Hearth →</a></div>

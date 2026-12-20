@@ -125,7 +125,7 @@
 </tbody>
 </table></div>
 <h2 id="not-this-mechanism">Not this mechanism</h2>
-<p>Releases 0.1 and 0.2 built three other ways to get software onto a machine. The first two are signed and were written separately, with their own formats and keys. None of the three uses channels, the resolver, or the owner's SSH-key admissions described above, and none changes the limits below.</p>
+<p>Releases 0.1 and 0.2 built three other ways to get software onto a machine. The first two are signed and were written separately, with their own formats and keys. None of the three uses channels, the resolver, or the owner's SSH-key admissions described above, and none changes the limits of the mechanism described above.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -138,7 +138,7 @@
 <tr>
 <td><strong>Signed app install</strong> (<code>benix app</code>)</td>
 <td>An owner signs one order, naming a host, an app and its hash. A small root helper on that host checks the signature and installs one Wasm app, or removes it. There is no channel and no lock</td>
-<td><strong>Built</strong>; twelve signed apps installed on one node, under a pinned key</td>
+<td><strong>Built</strong>; twelve signed apps installed on one node, under a pinned key (recorded by a person's written sign-off)</td>
 </tr>
 <tr>
 <td><strong>Signed Kit lock</strong> (<code>benix serve</code>)</td>
@@ -147,7 +147,7 @@
 </tr>
 <tr>
 <td><strong>Package</strong> (<code>benix build</code>)</td>
-<td>Builds a <code>.deb</code> for Ubuntu. A separate project, a package repository for such packages, has its own signing keys and is early</td>
+<td>Builds a <code>.deb</code> for Ubuntu. The macOS target is a stub</td>
 <td><strong>Built</strong>; the package is installed on four Linux nodes</td>
 </tr>
 </tbody>

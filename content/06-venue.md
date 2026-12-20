@@ -7,7 +7,7 @@ title: "6. Venue"
 > [!info] State
 > **Venue Kit** and `venued`: **alpha**. The name is provisional.
 >
-> **Container executor:** **Built**; runs on four Linux nodes of a live cluster. Signed placements and grants are **not built**.
+> **Container executor:** **Built**; runs on four Linux nodes of a live cluster. Signed placements and capability grants are **not built** to the node contract; a signed app order carries a per-device allow list for one app.
 >
 > **Native executor** in the `benix` kernel: **Built** for Linux. It supervises Kit services; Venue does not drive it. A fuller sandbox is **designed, not built**.
 >
@@ -114,7 +114,7 @@ Release 0.2 added a second executor, inside the `benix` kernel. It is a differen
 - A user and group of its own, from a range the operator sets aside for services. Root, the kernel's own user and a shared id are refused.
 - A cleared environment holding one variable, which names the descriptor of its endpoint. The endpoint is a pre-opened local socket pair; a service never opens a listening socket.
 - `no_new_privs`, a reset signal mask and its own process group.
-- A cgroup of its own with memory, CPU and process limits, joined before `exec`. A stop ends the whole tree, including a process that left the process group. A host with no usable cgroup starts nothing unless the operator accepts the weaker process-group kill, and that fallback is reported as degraded.
+- A cgroup of its own with memory and process limits and a CPU weight, joined before `exec`. A stop ends the whole tree, including a process that left the process group. A host with no usable cgroup starts nothing unless the operator accepts the weaker process-group kill, and that fallback is reported as degraded.
 
 **What admits a Kit.** The kernel starts a Kit from `owner` or `dev` (the operator's own) on the operator's word. It admits a Kit from BenixOS or from a fork only through an Ed25519-signed lock, verified under a key the operator pinned. A third party's Kit outside those two origins must not be run: there is no install path for one.
 
@@ -130,16 +130,16 @@ Release 0.2 added a second executor, inside the `benix` kernel. It is a differen
 
 ## Several nodes
 
-The topology is a **star**, and it runs. One registry host runs `venued`. Every node runs an executor. Nodes connect outward only, and the registry host accepts connections on **one** inbound port, over **mutual TLS**.
+The topology is a **star**, and it runs. One registry host runs `venued`. Every node runs an executor. For the Venue link, nodes connect outward only, and the registry host accepts Venue connections on **one** inbound port, over **mutual TLS**.
 
 - **The tunnel is a sidecar.** The executor holds the Docker socket, so it gets no TLS code. A separate tunnel process on each side carries the traffic.
 - **Both ends are pinned.** The registry admits only client certificates listed on it and signed by the cluster's certificate authority. Each node accepts only the registry's own certificate and checks that it names the address dialled.
 - **A certificate admits a machine; a token decides which node it speaks for.**
 - **Revoking a node** replaces the registry's list and restarts the tunnel, and the restart is checked.
-- **A heartbeat route** lets a node refresh its own lease. A node with no fresh lease is Unknown and is never placed on.
+- **A heartbeat route** lets a remote node refresh its own lease. A node with no fresh lease is Unknown and is never placed on.
 - **An operator CLI** (`venue-ctl`, now `benix venue-ctl`) and a **lease keeper** (`venue-keepalive`) that renews holds and re-places work before the lease cap.
 
-The link runs on a live cluster of four Linux nodes, with six nodes ready in all, two of them Macs. Placement has chosen a host for an app launch there, using a contract class two hosts declare. The link was built and tested first against a simulated cluster of Docker-in-Docker nodes. The lease keeper is not re-checked on the live cluster.
+The link runs on a live cluster of four Linux nodes, with six nodes ready in all, two of them Macs. Placement has chosen a host for an app launch there, using a contract class two hosts declare (recorded by a person's written sign-off, not measured by the exit-test command). The link was built and tested first against a simulated cluster of Docker-in-Docker nodes. The lease keeper is not re-checked on the live cluster.
 
 ## Next
 

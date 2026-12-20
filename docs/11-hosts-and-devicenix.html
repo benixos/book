@@ -20,9 +20,9 @@
 <div class="callout callout-info">
 <p class="callout-title">State</p>
 <p><strong>DeviceNix: Partial.</strong> It boots headless on AMD64 and has A/B update plumbing. <strong>Rollback has never been demonstrated.</strong></p>
-<p><strong>Ubuntu: Built</strong>, with a host profile and a <code>.deb</code>; four live nodes run it.</p>
-<p><strong>macOS: Partial.</strong> Two live Macs run a client-only CLI; <code>benix serve</code> refuses macOS.</p>
-<p><strong>Windows: Draft</strong>; its profile is parked.</p>
+<p><strong>Ubuntu 24.04: Partial.</strong> A host profile and a <code>.deb</code> exist, and the <code>.deb</code> is installed on four Linux nodes. No service unit for <code>benix serve</code> ships.</p>
+<p><strong>macOS: Partial.</strong> Two Macs report ready in the cluster. The <code>benix</code> CLI has a client-only macOS build; <code>benix serve</code> refuses macOS.</p>
+<p><strong>Windows: Draft</strong>; its profile is client-only and answers "not available" to every question.</p>
 </div>
 
 <p>BenixOS runs on <strong>any host that meets the node contract</strong>. DeviceNix is the native one.</p>
@@ -71,7 +71,7 @@
 <tbody>
 <tr>
 <td><code>libbenix</code></td>
-<td>Portable primitives, in a separate proof-of-concept repository; a candidate for the node contract's primitive layer. The 0.2 kernel does not link it</td>
+<td>Portable primitives, in a separate repository; a candidate for the node contract's primitive layer. The 0.2 kernel does not link it</td>
 </tr>
 <tr>
 <td>Claim agent</td>
@@ -85,7 +85,7 @@
 </table></div>
 <h2 id="host-profiles">Host profiles</h2>
 <p>Release 0.2 added a <strong>host-profile interface</strong>. A profile describes one operating system as data: its supervisor, how root operations are authorised, its local transport, where the device key lives, how the kernel updates and ships, which sandbox duties it can hold and which it cannot, and which host checks <code>benix doctor</code> runs. A conformance suite checks every profile, a fork's included.</p>
-<p>Two profiles are written, <code>ubuntu</code> and <code>darwin</code>. <code>devicenix</code> and <code>win32</code> are <strong>parked</strong>: every question about them answers "not available". Detection is strict. It accepts Ubuntu 24.04 only, and refuses a container, a derivative distribution and any other release.</p>
+<p>Two profiles are written, <code>ubuntu</code> and <code>darwin</code>. <code>devicenix</code> is <strong>parked</strong> and <code>win32</code> is <strong>client-only</strong>: every question about either answers "not available". Detection is strict. On Linux it accepts Ubuntu 24.04 only and refuses a container, a derivative distribution and any other release; on macOS it accepts Apple silicon at or above a verified release.</p>
 <p>The table below is the node contract's first cut, to be settled by testing. Where the written profiles differ from it, the cell says so.</p>
 <div class="tablewrap"><table>
 <thead>
@@ -103,7 +103,7 @@
 <td>Class</td>
 <td>full</td>
 <td>full</td>
-<td>full, reduced (profile); the live Macs run the CLI as clients</td>
+<td>full, reduced (profile); the <code>benix</code> CLI has a client-only build</td>
 <td>client until a named-pipe transport exists</td>
 <td>client</td>
 </tr>
@@ -134,7 +134,7 @@
 <tr>
 <td>Cgroup limits</td>
 <td>to build</td>
-<td>yes: the native executor sets memory, CPU and process limits</td>
+<td>yes: the native executor sets memory and process limits and a CPU weight</td>
 <td>no; process count only</td>
 <td>no</td>
 <td>n/a</td>
@@ -151,8 +151,8 @@
 </table></div>
 <p><code>AF_UNIX SOCK_SEQPACKET</code> does not run on macOS. The fix is length-prefixed framing over a stream socket, and it is built: the kernel's runtime uses a four-byte big-endian length and a 1 MiB cap on stream sockets on every host, Linux included, so one codec serves all of them. The Ubuntu profile still names seqpacket. Windows would use named pipes. <strong>Loopback TCP is not allowed for the agent</strong>: it has no peer identity.</p>
 <h2 id="macos-today">macOS today</h2>
-<p>Two Macs are in the live cluster and report ready. The <code>benix</code> CLI runs on them as a client-only build: it dials the cluster and never opens a listening socket. <code>benix serve</code> refuses macOS, so the kernel does not run there.</p>
-<p>The host profile describes a reduced node: a <code>launchd</code> supervisor, a signed package, a key in a file or the keychain, and sandboxing that covers a native process but not a container. The Venue executor has a preview backend for sandboxed native processes on macOS (<a href="06-venue.html">Venue</a>). A signed macOS package is not built.</p>
+<p>Two Macs are in the live cluster and report ready. The <code>benix</code> CLI has a client-only macOS build: it dials the cluster and never opens a listening socket. <code>benix serve</code> refuses macOS, so the kernel does not run there. The 0.2 package rollout did not include the Macs.</p>
+<p>The host profile describes a reduced node: a <code>launchd</code> supervisor, a signed package, a device key held in a file-based keychain, and sandboxing that covers a native process but not a container. The Venue executor has a preview backend for sandboxed native processes on macOS (<a href="06-venue.html">Venue</a>). A signed macOS package is not built.</p>
 <h2 id="reference-hardware">Reference hardware</h2>
 <p>Two reference families: a Raspberry Pi 5 and compute-module class, and an AMD64 micro-ATX class. DeviceNix consumes their board bring-up and peripheral support from a separate hardware program.</p>
 <h2 id="next">Next</h2>

@@ -23,7 +23,7 @@ title: "2. Architecture"
 
 Since release 0.2 the node runtime has a kernel: `benix serve`, a user-space process that supervises Kit services and is the only `benix` verb that listens ([Venue](06-venue.html), [Hosts](11-hosts-and-devicenix.html)). It runs on Ubuntu only.
 
-The Linux nodes of the live cluster have it in their package, but the package ships no service unit for it, so this chapter does not claim it supervises anything there. The kernel design names `libbenix`, a separate proof of concept, as its portable-primitives layer; the 0.2 kernel does not link it.
+The Linux nodes of the live cluster have it in their package, but the package ships no service unit for it, so this chapter does not claim it supervises anything there. The kernel design names `libbenix`, in a separate repository, as its portable-primitives layer; the 0.2 kernel does not link it.
 
 Two things differ from a conventional stack. **Hosts are plural:** there is no single operating-system kernel at the bottom, only "any host that meets the node contract". And **placement is its own concern:** deciding which node runs a workload, and having that node independently decide whether to, is the distributed part.
 
@@ -62,11 +62,11 @@ flowchart LR
 - **The hub** carries sealed payloads. The seal proves only "some household device", so the registry's signature goes inside the sealed payload.
 - **An identity provider** authenticates a person to the consent step. It is never an input to a node's grant check.
 
-**The diagram shows the design.** Signed placements and owner-signed grants are not built. Today the registry is trusted over an enrolled certificate and a token, and a node's local default-deny policy stands in for grants ([Grants and enforcement](07-grants-and-enforcement.html)).
+**The diagram shows the design.** Signed placements and owner-signed capability grants are not built to the node contract (a signed app order carries a per-device allow list for one app on one host). Today the registry is trusted over an enrolled certificate and a token, and a node's local default-deny policy stands in for grants ([Grants and enforcement](07-grants-and-enforcement.html)).
 
 ## Topology
 
-The several-node topology is a **star**, and it runs: one registry host, a Venue executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port. A live cluster of four Linux nodes uses it. A node's certificate must be listed on the registry, and the registry's certificate is pinned on each node. A certificate admits a machine; the node's token decides which node it speaks for ([Venue](06-venue.html)).
+For the Venue link, the several-node topology is a **star**, and it runs: one registry host, a Venue executor on every node, outbound-only connections from the nodes, and mutual TLS on the single inbound port. A live cluster of four Linux nodes uses it. A node's certificate must be listed on the registry, and the registry's certificate is pinned on each node. A certificate admits a machine; the node's token decides which node it speaks for ([Venue](06-venue.html)).
 
 ## Next
 

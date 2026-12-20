@@ -20,7 +20,7 @@
 <div class="callout callout-info">
 <p class="callout-title">State</p>
 <p><strong>Venue Kit</strong> and <code>venued</code>: <strong>alpha</strong>. The name is provisional.</p>
-<p><strong>Container executor:</strong> <strong>Built</strong>; runs on four Linux nodes of a live cluster. Signed placements and grants are <strong>not built</strong>.</p>
+<p><strong>Container executor:</strong> <strong>Built</strong>; runs on four Linux nodes of a live cluster. Signed placements and capability grants are <strong>not built</strong> to the node contract; a signed app order carries a per-device allow list for one app.</p>
 <p><strong>Native executor</strong> in the <code>benix</code> kernel: <strong>Built</strong> for Linux. It supervises Kit services; Venue does not drive it. A fuller sandbox is <strong>designed, not built</strong>.</p>
 <p><strong>Several nodes:</strong> <strong>Built</strong>; live, with placement chosen for an app launch.</p>
 </div>
@@ -109,7 +109,7 @@
 <li>A user and group of its own, from a range the operator sets aside for services. Root, the kernel's own user and a shared id are refused.</li>
 <li>A cleared environment holding one variable, which names the descriptor of its endpoint. The endpoint is a pre-opened local socket pair; a service never opens a listening socket.</li>
 <li><code>no_new_privs</code>, a reset signal mask and its own process group.</li>
-<li>A cgroup of its own with memory, CPU and process limits, joined before <code>exec</code>. A stop ends the whole tree, including a process that left the process group. A host with no usable cgroup starts nothing unless the operator accepts the weaker process-group kill, and that fallback is reported as degraded.</li>
+<li>A cgroup of its own with memory and process limits and a CPU weight, joined before <code>exec</code>. A stop ends the whole tree, including a process that left the process group. A host with no usable cgroup starts nothing unless the operator accepts the weaker process-group kill, and that fallback is reported as degraded.</li>
 </ul>
 <p><strong>What admits a Kit.</strong> The kernel starts a Kit from <code>owner</code> or <code>dev</code> (the operator's own) on the operator's word. It admits a Kit from BenixOS or from a fork only through an Ed25519-signed lock, verified under a key the operator pinned. A third party's Kit outside those two origins must not be run: there is no install path for one.</p>
 <p><strong>What is not built.</strong></p>
@@ -121,16 +121,16 @@
 <p><strong>Where it runs.</strong> <code>benix serve</code> accepts Ubuntu 24.04 only. It refuses a container and refuses macOS. It has been run end to end in tests with a real service process, as its own user, in a cgroup. Whether it supervises Kits on the live cluster is not stated here: the Linux nodes have the binary, and the package ships no unit to run it.</p>
 <p><strong>On macOS</strong> the Venue executor has a second backend, <code>venue-native</code>: one sandboxed native process per workload, under a deny-by-default <code>sandbox-exec</code> profile, with polled memory and disk limits and no CPU limit. It is a preview, and it does not run under <code>benix serve</code>.</p>
 <h2 id="several-nodes">Several nodes</h2>
-<p>The topology is a <strong>star</strong>, and it runs. One registry host runs <code>venued</code>. Every node runs an executor. Nodes connect outward only, and the registry host accepts connections on <strong>one</strong> inbound port, over <strong>mutual TLS</strong>.</p>
+<p>The topology is a <strong>star</strong>, and it runs. One registry host runs <code>venued</code>. Every node runs an executor. For the Venue link, nodes connect outward only, and the registry host accepts Venue connections on <strong>one</strong> inbound port, over <strong>mutual TLS</strong>.</p>
 <ul>
 <li><strong>The tunnel is a sidecar.</strong> The executor holds the Docker socket, so it gets no TLS code. A separate tunnel process on each side carries the traffic.</li>
 <li><strong>Both ends are pinned.</strong> The registry admits only client certificates listed on it and signed by the cluster's certificate authority. Each node accepts only the registry's own certificate and checks that it names the address dialled.</li>
 <li><strong>A certificate admits a machine; a token decides which node it speaks for.</strong></li>
 <li><strong>Revoking a node</strong> replaces the registry's list and restarts the tunnel, and the restart is checked.</li>
-<li><strong>A heartbeat route</strong> lets a node refresh its own lease. A node with no fresh lease is Unknown and is never placed on.</li>
+<li><strong>A heartbeat route</strong> lets a remote node refresh its own lease. A node with no fresh lease is Unknown and is never placed on.</li>
 <li><strong>An operator CLI</strong> (<code>venue-ctl</code>, now <code>benix venue-ctl</code>) and a <strong>lease keeper</strong> (<code>venue-keepalive</code>) that renews holds and re-places work before the lease cap.</li>
 </ul>
-<p>The link runs on a live cluster of four Linux nodes, with six nodes ready in all, two of them Macs. Placement has chosen a host for an app launch there, using a contract class two hosts declare. The link was built and tested first against a simulated cluster of Docker-in-Docker nodes. The lease keeper is not re-checked on the live cluster.</p>
+<p>The link runs on a live cluster of four Linux nodes, with six nodes ready in all, two of them Macs. Placement has chosen a host for an app launch there, using a contract class two hosts declare (recorded by a person's written sign-off, not measured by the exit-test command). The link was built and tested first against a simulated cluster of Docker-in-Docker nodes. The lease keeper is not re-checked on the live cluster.</p>
 <h2 id="next">Next</h2>
 <p><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></p>
 <div class="pager"><a href="05-nodes.html" rel="prev">← 5. Nodes</a><a href="07-grants-and-enforcement.html" rel="next">7. Grants and enforcement →</a></div>

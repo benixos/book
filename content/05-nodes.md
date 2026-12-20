@@ -24,14 +24,14 @@ The sections below are the contract: what a node **must** do. This table is what
 
 | Piece | State | What it is |
 |---|---|---|
-| Venue executor on a node | **Built**; live on four Linux nodes | Follows the registry's event feed, runs containers under a local default-deny policy, and refreshes its node's lease by heartbeat ([Venue](06-venue.html)) |
+| Venue executor on a node | **Built**; live on four Linux nodes | Follows the registry's event feed, runs containers under a local default-deny policy, and refreshes a remote node's lease by heartbeat ([Venue](06-venue.html)) |
 | Node enrolment in a cluster | **Built**; live | A node connects with its own certificate, listed on the registry, and its own token. Both are handed over by hand |
-| `benix` kernel (`benix serve`) | **Built**; Ubuntu 24.04 only | Supervises Kit services under a native executor. It reads no device key, claim pin, role or grant |
-| Claim agent and mDNS advertiser | **Built** (not re-checked) | Device claim and unclaimed-box discovery, below |
+| `benix` kernel (`benix serve`) | **Built** and tested; Ubuntu 24.04 only; not shown running as a service on the live cluster | Supervises Kit services under a native executor. It reads no device key, claim pin, role or grant |
+| Claim agent and mDNS advertiser | **Built** (separate repository; not re-checked for 0.2) | Device claim and unclaimed-box discovery, below |
 | Owner-signed binding record, role check, registry key pin | **Draft** | Not found in the code of release 0.2 (the claim agent is not re-checked) |
-| Owner-signed grants and signed placements | **Draft** | See [Grants and enforcement](07-grants-and-enforcement.html) |
+| Owner-signed capability grants and signed placements | **Draft** | Not built to the node contract. A signed app order does carry a per-device allow list for one app on one host ([Distribution](09-distribution.html), [Grants and enforcement](07-grants-and-enforcement.html)) |
 
-Two Macs are part of the live cluster and report ready. The `benix` CLI on them is a client-only build: it dials and never listens, and `benix serve` refuses macOS ([Hosts](11-hosts-and-devicenix.html)).
+Two Macs are part of the live cluster and report ready. The `benix` CLI has a client-only macOS build: it dials and never listens, and `benix serve` refuses macOS. The 0.2 package rollout did not include the Macs ([Hosts](11-hosts-and-devicenix.html)).
 
 ## Claiming
 
@@ -71,7 +71,7 @@ Device-root material or the TPM `lockoutAuth`; unlock keys or session memory of 
 ## Update and supervision
 
 - **Two speeds:** the host image (A/B, with a health-gated commit) and components (versioned containers and Kits). A node must not be able to brick itself: a rollback must be demonstrated on a host profile before it claims "native host".
-- **The kernel updates through the operating system's package.** Release 0.2 ships `benix` as a `.deb`, installed on four Linux nodes. It is not updated through a distribution channel ([Distribution](09-distribution.html)).
+- **The kernel is updated by installing a package by hand.** Release 0.2 ships `benix` as a `.deb`, installed on four Linux nodes. There is no update channel ([Distribution](09-distribution.html)).
 - **Supervision** is a supervisor-agnostic contract: a start command, required environment, a health signal, and readiness and watchdog signalling. A `dinit` unit, a `systemd` unit and a `launchd` job are thin wrappers. On DeviceNix the agent is a native service, not a container. On Ubuntu the host profile names `systemd`; the package does not yet ship a unit for `benix serve`.
 
 ## Next

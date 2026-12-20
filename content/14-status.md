@@ -12,7 +12,7 @@ title: "14. Status"
 | Piece | State |
 |---|---|
 | Hearth wire spec | Public; v0 subset implemented |
-| `benix` CLI and kernel (release line 0.2) | Built. Running on a live cluster of four Linux nodes; six nodes, including two Macs, report ready |
+| `benix` CLI and kernel (release line 0.2) | CLI built and installed on four Linux nodes. Kernel (`benix serve`) built and tested; not shown running as a service on the live cluster. Six nodes, including two Macs, report ready |
 | Exit test for line 0.1 | Passed on the live cluster: 11 of 11 required checks. Seven are measured; four are a person's written sign-off, which the command labels as such |
 | Executor | Partial: the interface and its conformance suite are built, with a native executor for Linux behind it. The container executor is a separate program, not yet behind the interface |
 | Several-node link and tools | Running on a live cluster; one failover between two hosts proven |

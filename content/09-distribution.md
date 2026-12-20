@@ -67,13 +67,13 @@ flowchart TB
 
 ## Not this mechanism
 
-Releases 0.1 and 0.2 built three other ways to get software onto a machine. The first two are signed and were written separately, with their own formats and keys. None of the three uses channels, the resolver, or the owner's SSH-key admissions described above, and none changes the limits below.
+Releases 0.1 and 0.2 built three other ways to get software onto a machine. The first two are signed and were written separately, with their own formats and keys. None of the three uses channels, the resolver, or the owner's SSH-key admissions described above, and none changes the limits of the mechanism described above.
 
 | Mechanism | What it does | State |
 |---|---|---|
-| **Signed app install** (`benix app`) | An owner signs one order, naming a host, an app and its hash. A small root helper on that host checks the signature and installs one Wasm app, or removes it. There is no channel and no lock | **Built**; twelve signed apps installed on one node, under a pinned key |
+| **Signed app install** (`benix app`) | An owner signs one order, naming a host, an app and its hash. A small root helper on that host checks the signature and installs one Wasm app, or removes it. There is no channel and no lock | **Built**; twelve signed apps installed on one node, under a pinned key (recorded by a person's written sign-off) |
 | **Signed Kit lock** (`benix serve`) | An Ed25519-signed list of Kit digests, checked under a key the operator pinned, before the kernel starts a Kit from BenixOS or from a fork | **Built**; covers those two origins only |
-| **Package** (`benix build`) | Builds a `.deb` for Ubuntu. A separate project, a package repository for such packages, has its own signing keys and is early | **Built**; the package is installed on four Linux nodes |
+| **Package** (`benix build`) | Builds a `.deb` for Ubuntu. The macOS target is a stub | **Built**; the package is installed on four Linux nodes |
 
 Put differently: a node can be given signed software today, but not through the seven steps above. Those seven steps remain a prototype.
 
