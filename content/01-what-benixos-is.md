@@ -17,6 +17,8 @@ BenixOS is a distributed operating system: one namespace, identity, placement an
 | **Hearth** | The wire contract between nodes | An OS |
 | **Kit** | A library that owns one domain, with an API others build on | A product |
 | **Venue** | The registry, planner and ledger for places work can run | The data path |
+| **`benix`** | The one BenixOS command-line program. Every verb is a client except `serve` | A service you must run to use it |
+| **Kernel** | `benix serve`: the user-space process that supervises Kit services and is the only `benix` verb that listens | An operating-system kernel |
 | **Node** | A claimed machine that runs a node agent | Any machine on the network |
 | **DeviceNix** | The native host: a light, headless, A/B-updated Linux | The system |
 
@@ -30,7 +32,7 @@ BenixOS is a distributed operating system: one namespace, identity, placement an
 ## What BenixOS is not
 
 - **Not a Linux distribution.** DeviceNix is one host among several.
-- **Not a replacement for Docker or Kubernetes.** Containers run on Docker. Venue follows the Kubernetes resource model.
+- **Not a replacement for Docker or Kubernetes.** Containers run on Docker, through the Venue executor. The `benix` kernel also runs Kit services as native processes under its own executor, on Ubuntu 24.04 only ([Venue](06-venue.html)). Venue follows the Kubernetes resource model.
 
 ## Lineage
 
