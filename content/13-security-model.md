@@ -5,7 +5,7 @@ title: "13. The security model"
 # 13. The security model
 
 > [!info] State
-> **A design with a built core that is growing.** Built: the executor's default-deny policy, container identity and lease handling, the mutual-TLS link between nodes (running on a live cluster), owner-signed app install orders, an Ed25519-signed lock that admits Kits to the kernel, and the kernel's private admin socket. A signed-channel prototype with throwaway keys also exists. **Draft:** owner-signed capability grants, signed placements, sealing of node messages and typed addresses. This page summarises the design; it is not a threat model.
+> **A design with a built core that is growing.** Built: the executor's default-deny policy, container identity and lease handling, the mutual-TLS link between nodes (running on a live cluster), owner-signed app install orders, an Ed25519-signed lock that admits Kits to the kernel, and the kernel's private admin socket. A signed-channel prototype with throwaway keys also exists. **Draft:** owner-signed capability grants, signed placements, sealing of node messages and typed addresses. The kernel has not been shown running as a service on the live cluster. This page summarises the design; it is not a threat model.
 
 ## Principles
 
@@ -26,7 +26,7 @@ title: "13. The security model"
 | Hub to node | Sealed frames | The seal proves only "some household device", so the registry signature goes **inside** |
 | Operator to kernel | Read-only questions (`get`, `describe`, `logs`) | A private socket (`0600`, in a `0700` directory); the peer's credentials are checked |
 | Owner to node | App install orders | An Ed25519 signature from the household root key naming the host, the app and its hash; checked by the small privileged helper |
-| Kit to kernel | A Kit service to run | Admitted only through an Ed25519-signed lock, for BenixOS and its forks |
+| Kit to kernel | A Kit service to run | For BenixOS and its forks, a Kit is admitted only through an Ed25519-signed lock checked at start-up. A Kit the operator declares as their own (user class only) needs no lock. Key rotation, revocation and update checks are not built |
 | Registry to node | Placements | Signed with the registry key; checked for incarnation, high-water mark, lease and grants |
 | App to `venued` | Holds | A bearer token selects a manager; class caps and grants apply |
 | Executor to Docker | Container specs | Local default-deny policy; the socket only in the executor |
@@ -46,8 +46,8 @@ title: "13. The security model"
 | **A partitioned registry** | Partition policy per workload; no new placement | Draft |
 | **Remote code execution over the LAN, by design** | Pinned TLS and a token suit the owner's own machines only; signed placements and grants come first | Mutual-TLS link built and running on a live cluster; signed placements and grants are not built |
 | **A workload escapes or exfiltrates** | Read-only root, dropped capabilities, non-root uid, isolated network | Built; egress is open |
-| **A Kit service escapes or abuses the machine** | Started by the kernel under its own user and group, in its own cgroup, with `no_new_privs` and a cleared environment; a stop ends the whole process tree. Read-only root and a socket-family limit are left to a service unit, and none ships yet. The macOS preview backend uses a default-deny sandbox profile and no CPU limit | Partial; the kernel is not shown running as a service on the live cluster |
-| **An unsigned or tampered Kit or app is installed** | The kernel admits Kits only through a signed lock; the privileged helper checks an app order's signature offline | Built |
+| **A Kit service escapes or abuses the machine** | Started by the kernel under its own user and group, in its own cgroup, with `no_new_privs` and a cleared environment; a stop ends the whole process tree. Read-only root and a socket-family limit are left to a service unit, and none ships yet. The kernel runs only on Ubuntu 24.04 and refuses other hosts. Without a systemd unit around it, it refuses to start unless an operator accepts an unsandboxed development host. On a Mac, the separate node executor runs workloads under a default-deny sandbox profile with a process-count limit only; CPU is not limited and memory is polled | Partial; the kernel is not shown running as a service on the live cluster |
+| **An unsigned or tampered Kit or app is installed** | The kernel admits BenixOS and fork Kits only through a signed lock, checked at start-up; the privileged helper checks an app order's signature offline. An operator's own Kits are admitted unsigned, user class only | Built for those two paths; no rotation, revocation or update path |
 
 ## Next
 

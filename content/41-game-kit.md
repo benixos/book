@@ -23,7 +23,7 @@ An earlier idea was that every game builds its own shell. The sketch replaces it
 
 | Rung | For | How it runs |
 |---|---|---|
-| **1** | Puzzle, card, board and casual games; viewers; ordinary apps | Wasm, hosted by Application Kit and painted by the stock shell. No extra privilege |
+| **1** | Puzzle, card, board and casual games; viewers; ordinary apps | Wasm, hosted by an application runtime (Application Kit is the candidate; see "What is not decided") and painted by the stock shell. No extra privilege |
 | **2** | Games and spatial apps with their own renderer and raw input | A normal native app that asks Casement for a local GPU surface and an input grab. Casement can take both back at any time |
 | **3** | A real alternative shell, such as a living-room gamepad shell or a kiosk | A thin program over the shell-host library. It needs an owner-signed admission, which is not designed yet |
 
@@ -43,7 +43,7 @@ The sketch assumes most of a game's bytes are assets, not code. That has not bee
 
 ## Casement and the shell
 
-Casement is the compositor and shell server. It stays a server and is not a Kit. Shell logic that needs no window system is extracted as an internal `shell-host` library inside Casement's own repository. A painter interface separates laying out a scene from drawing it, so a second shell can supply its own painter.
+Casement is the compositor and shell server. It stays a server and is not a Kit. Shell logic that needs no window system is extracted as an internal library inside Casement's own repository (working name `shell-host`; the spike called it `casement-shell-core`). A painter interface separates laying out a scene from drawing it, so a second shell can supply its own painter.
 
 Casement remains the only authority for focus, the system key chord and trusted consent dialogs. A game never draws a consent dialog.
 
@@ -59,7 +59,7 @@ The Kit rule is one Kit, one service role, one binary. The sketch describes the 
 
 ## What it would sit on
 
-- **Storage Kit** for content-addressed assets, and for per-person saves. Storage Kit is alpha and not yet for real secrets, so encrypted saves wait for that.
+- **Storage Kit** for content-addressed assets, and for per-person saves. Storage Kit is alpha and not yet for real secrets.
 - **The Kit manifest** for delivery forms. A manifest lists the forms a Kit ships in, such as a container image, a native binary or Wasm. The sketch needs each form keyed by form, operating system and architecture, next to shared asset digests. Whether the manifest already carries that has not been checked.
 - **A consent and capability grammar** for surface and input-grab grants. The plan is to design one grammar before the next breaking Identity Kit release, so these grants do not become a second format. It is not designed.
 - **Identity Kit** for household members as players, **Application Kit** for live game state, and **Fabric Kit** for rooms over the local network.
@@ -72,7 +72,7 @@ Heavy native games would reach a phone by being streamed from a household machin
 
 ## What the two spikes found
 
-**S1 (shell library).** The idea survived. A library with no window system, behind a painter interface, passed the same 68 tests before and after. Six rendered pictures were byte-identical, an 83-line example hosted a real Wasm app with a text painter, and the files another component pins were unchanged. The result is seven unpublished local commits. The dependency swap in the host crate was never compiled, and nothing Linux-only was run. The painter interface is still 2D and pixel-based.
+**S1 (shell library).** The idea survived. A library with no window system, behind a painter interface, passed the same 68 tests before and after. Six rendered pictures were byte-identical, an 83-line example hosted a real Wasm app with a text painter, and the files another component pins were unchanged. The result stayed on a local branch. The dependency swap in the host crate was never compiled, and nothing Linux-only was run. The painter interface is still 2D and pixel-based.
 
 **E1 (Wasm with GPU access).** The spike ran an existing open-source host and its verdict was to prototype further and not adopt it now. The compute example was correct. One drawing example failed on its first frame in three of six runs, and another showed a black window. The host sets no limits on guest memory, time or GPU work, and all guests share one process. Real engines were not run.
 

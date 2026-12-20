@@ -5,7 +5,7 @@ title: "4. Kits"
 # 4. Kits
 
 > [!info] State
-> The Kit model is settled. **No Kit is `stable`.** Message Kit and Fabric Kit are `pre-release`. Media Kit and four device Kits that are set aside are `design`. The rest are `alpha`.
+> The Kit model is settled. **No Kit is `stable`.** Message Kit and Fabric Kit are `pre-release`. Media Kit and four device Kits that are set aside are `design`. The rest are `alpha`, except Stash Kit, which has no repository.
 >
 > Three Kits ship a service manifest and a service entry point on their main branch: Inference Kit, Errand Kit and Application Kit. None is shown running under the kernel on the live cluster.
 
@@ -39,7 +39,7 @@ Evidence is the test, not intent.
 
 A Kit that runs something follows one rule: **one Kit, one service role, one binary.**
 
-- **The kernel links a short list.** `benix serve` links only Hearth (Message Kit and Fabric Kit), `libbenix`, Storage Kit, Identity Kit for grant verification, and Venue core. Those Kits have no service of their own.
+- **The plan is that the kernel links a short list.** The design has `benix serve` link only Hearth (Message Kit and Fabric Kit), `libbenix`, Storage Kit, Identity Kit for grant verification, and Venue core. Those Kits would have no service of their own. None of them is linked yet; see below.
 - **Every other Kit that runs something ships its own service binary**, built from its own repository, plus a Kit manifest, `kit.toml`. The manifest names the Kit, the service (`exec`, `requires`, `provides`), the command-line verbs the Kit adds, and its doctor checks.
 - **The service speaks Hearth.** It answers five mandatory ops, `describe`, `health`, `doctor.list`, `doctor.run` and `shutdown`, under `benixos.<role>/<major>`, for example `benixos.inference/1`. Role names are things like `inference`, `agent` and `application`.
 - **No Kit service binds a socket.** The kernel hands each one a pre-opened local endpoint.
@@ -55,7 +55,7 @@ A Kit that runs something follows one rule: **one Kit, one service role, one bin
 
 Each of the three has a `kit.toml` at its repository root and tests of the service contract. The digest in each manifest is a placeholder to be filled when the Kit is packaged.
 
-The kernel side is not yet fully in place. The `benix` crates do not yet depend on Storage Kit, Identity Kit or Venue Kit, and Venue's `venued` is still a separate HTTP service that binds its own listener. The Hearth hub is planned as a Kit service, and no Kit in the Kit registry owns it yet; see [Roadmap](15-roadmap.html).
+The kernel side is not yet in place. No `benix` crate depends on Message Kit, Fabric Kit, Storage Kit, Identity Kit or Venue Kit, and `libbenix` lives in a separate repository. Venue's `venued` is still a separate HTTP service that binds its own listener. The kernel today supervises Kit services and answers a read-only admin socket. The Hearth hub, a graph service and a records service are planned or running as Kit services, and no Kit owns any of the three yet; see [Roadmap](15-roadmap.html).
 
 ## The catalog
 
@@ -65,17 +65,17 @@ The Service column says what the Kit contributes under the rule above.
 
 | Kit | Status | Service | Job |
 |---|---|---|---|
-| [**Message Kit**](40-message-kit.html) | pre-release | Linked into the kernel | The Hearth envelope, the T/R/D grammar, the `RemoteTransport` trait, and the local `AF_UNIX SOCK_SEQPACKET` bus |
-| [**Fabric Kit**](40-fabric-kit.html) | pre-release | Linked into the kernel | The Hearth SDK: pub/sub, pairing, family-graph client; module `stream` |
+| [**Message Kit**](40-message-kit.html) | pre-release | Planned: linked into the kernel (not yet in the code) | The Hearth envelope, the T/R/D grammar, the `RemoteTransport` trait, and the local `AF_UNIX` bus |
+| [**Fabric Kit**](40-fabric-kit.html) | pre-release | Planned: linked into the kernel (not yet in the code) | The Hearth SDK: pub/sub, pairing, family-graph client; module `stream` |
 | [**Spec Kit**](40-spec-kit.html) | alpha | Library | Spec shape, version rules and the conformance harness other Kits import |
 
 ### Data and identity
 
 | Kit | Status | Service | Job |
 |---|---|---|---|
-| [**Storage Kit**](40-storage-kit.html) | alpha | Linked into the kernel | Content-addressed storage: BLAKE3, chunking, Zstd packfiles, per-partition isolation |
-| [**Identity Kit**](40-identity-kit.html) | alpha | Linked into the kernel | `ServicePrincipal`, account and family types, an OIDC client, capability primitives; module `claim` |
-| **Stash Kit** | alpha (not re-checked) | None defined | Working-memory layer on Storage Kit. No repository exists |
+| [**Storage Kit**](40-storage-kit.html) | alpha | Planned: linked into the kernel (not yet in the code) | Content-addressed storage: BLAKE3, chunking, Zstd packfiles, per-partition isolation |
+| [**Identity Kit**](40-identity-kit.html) | alpha | Planned: linked into the kernel (not yet in the code) | `ServicePrincipal`, account and family types, an OIDC client, capability primitives; module `claim` |
+| **Stash Kit** | Pending; no repository | None defined | Working-memory layer on Storage Kit. No repository exists |
 
 ### Placement and runtime
 
@@ -131,14 +131,16 @@ flowchart BT
   ERR["Errand Kit"] -. "requires" .-> INF
   ERR -. "requires storage" .-> STO
   APP["Application Kit"] -. "requires storage" .-> STO
-  APP -. "optional" .-> VEN["Venue Kit"]
-  APP -. "integration crate" .-> FAB
+  APP -. "default feature, local path" .-> VEN["Venue Kit"]
+  APP -. "spike crate" .-> FAB
   SVC["Service Kit"]
   GW["gateway (not a Kit)"] --> FAB
   GW --> IDK
 ```
 
 Solid arrows are declared Cargo dependencies, read from each repository's main branch. Dotted arrows are other relationships: development-only dependencies used by conformance tests, `requires` entries in a service manifest, an optional feature, and a separate integration crate. Service Kit has no declared consumer. This is not a generated Cargo graph.
+
+A Game Kit sketch is recorded in [Game Kit (sketch)](41-game-kit.html); it is not a Kit.
 
 ## Next
 

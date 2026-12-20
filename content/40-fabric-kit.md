@@ -17,7 +17,7 @@ It does not define the protocol, which is specified separately, and it does not 
 
 ## Service
 
-**Linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Hearth (Message Kit and Fabric Kit) is part of `benix serve` and is not a service of its own. This Kit has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
+**Planned: linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Hearth (Message Kit and Fabric Kit) is part of `benix serve` and is not a service of its own. This Kit has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
 
 In the 0.2 code the Hearth host and device binaries in the BenixOS repository depend on the published crate. The `benix` crates themselves do not yet depend on it.
 
@@ -39,6 +39,7 @@ In the 0.2 code the Hearth host and device binaries in the BenixOS repository de
 **Does not exist yet**
 
 - A third-party audit.
+- A refusal of plain `ws://` to remote hosts when no pinned CA is configured: it is accepted today, and the token then travels unencrypted. Use `wss://`.
 - A stable API. Breaking changes between 0.x minor versions are listed in the changelog.
 - The `stream` module the Kit registry lists for this Kit: it is not on the repository's main branch.
 

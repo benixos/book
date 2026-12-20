@@ -11,13 +11,13 @@ Part of [4. Kits](04-kits.html).
 
 ## What it is
 
-Message Kit owns the Hearth **envelope** and the way two processes on one machine exchange it. It defines one protobuf message envelope, the request, response and delivery grammar (`T*`, `R*`, `D*`, plus `RError`), a router that correlates replies to requests, a local bus over `AF_UNIX` `SOCK_SEQPACKET` sockets, and the `RemoteTransport` trait that lets a separate component carry messages off the machine.
+Message Kit owns the Hearth **envelope** and the way two processes on one machine exchange it. It defines one protobuf message envelope, the request, response and delivery grammar (`T*`, `R*`, `D*`, plus `RError`), a router that correlates replies to requests, a local bus over `AF_UNIX` sockets, and the `RemoteTransport` trait that lets a separate component carry messages off the machine.
 
 It does not own the Hearth protocol itself, any remote transport, or the application messages built on the envelope. The crate vendors a pinned copy of the Hearth wire schema; it does not define the schema. See [Hearth](03-hearth.html).
 
 ## Service
 
-**Linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Hearth (Message Kit and Fabric Kit) is part of `benix serve` and is not a service of its own. This Kit has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
+**Planned: linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Hearth (Message Kit and Fabric Kit) is part of `benix serve` and is not a service of its own. This Kit has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
 
 In the 0.2 code the Hearth host and device binaries in the BenixOS repository depend on the published crate. The `benix` crates themselves do not yet depend on it.
 
@@ -33,7 +33,7 @@ In the 0.2 code the Hearth host and device binaries in the BenixOS repository de
 
 - The envelope, its encode and decode functions with a size limit, and the `T`/`R`/`D` message set.
 - A router with handler registration, tag correlation, death notification and a capability gate for off-machine delivery.
-- The local bus over `AF_UNIX` `SOCK_SEQPACKET`, behind a default-on `runtime` feature.
+- The local bus over `AF_UNIX`: `SOCK_SEQPACKET` on Linux and Android, a length-prefixed stream backend on macOS and other Unix systems, behind a default-on `runtime` feature. On Windows the wire layer builds and the local bus is unsupported.
 - Golden wire vectors under `tests/golden`, and a script that checks the vendored schema against its recorded digest.
 
 **Does not exist yet**

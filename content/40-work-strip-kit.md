@@ -19,7 +19,7 @@ The **dispatcher client** talks to the engine that does the work: pairing, signe
 
 **Library only, no service.** No `kit.toml` and no service binary were found in this Kit's repository, so it has no role and no `benixos.<role>/<major>` op group.
 
-The records store ships a `strip-records` command for one machine. Its source describes a records service that would own the database and be reached over Hearth. No such service binary was found on the main branch, and there is no `kit.toml`.
+The records store ships a `strip-records` command for one machine. Its source describes a records service that would own the database and be reached over Hearth. No such service binary was found on the main branch, and there is no `kit.toml`. A records daemon built from separate pipeline code runs on the cluster today; no Kit owns that role yet. The dispatcher crate has an optional `v2` feature that depends on Fabric Kit.
 
 ## Depends on and used by
 

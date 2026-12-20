@@ -17,7 +17,7 @@ It does not ship an identity service. It talks to the provider you bring. For ho
 
 ## Service
 
-**Linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Identity Kit is part of `benix serve` for grant verification. It has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
+**Planned: linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Identity Kit is part of `benix serve` for grant verification. It has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
 
 In the 0.2 code the `benix` crates do not yet depend on it, and the kernel reads no grant. See [Nodes](05-nodes.html).
 

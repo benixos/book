@@ -17,7 +17,7 @@ A namespace layer presents one file tree over mounted backends. The crate has lo
 
 ## Service
 
-**Linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Storage Kit is part of `benix serve` and holds the kernel's own state. It has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
+**Planned: linked into the kernel.** Under the [One Kit, one service, one binary](04-kits.html#one-kit-one-service-one-binary), Storage Kit is part of `benix serve` and is planned to hold the kernel's own state. It has no `kit.toml`, no service binary and no `benixos.<role>/<major>` op group, and none was found in its repository.
 
 Other Kits' service manifests declare `requires = ["storage@1"]`, meaning they consume it through the kernel. In the 0.2 code the `benix` crates do not yet depend on the crate.
 
@@ -33,7 +33,7 @@ Other Kits' service manifests declare `requires = ["storage@1"]`, meaning they c
 
 - BLAKE3 addressing, chunking, recursive fragmentation, Zstd packfiles and per-partition isolation.
 - The namespace layer and the backend modules.
-- A frozen public surface at the crate root, with changes recorded in the changelog.
+- A public surface at the crate root that is frozen against accidental change; the crate is pre-1.0 and has no stability promise. Changes are recorded in the changelog.
 
 **Does not exist yet**
 

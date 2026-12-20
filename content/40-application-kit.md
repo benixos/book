@@ -19,13 +19,13 @@ It succeeds App Context Kit, which is retired. One specification and shared conf
 
 **Role `application`.** Service binary `benixos-app`, built from this repository, with a `kit.toml` at the repository root. Hearth service `benixos.application/1`; it provides `application@1` and requires `storage@1`.
 
-It answers the five mandatory ops (`describe`, `health`, `doctor.list`, `doctor.run`, `shutdown`) and two of its own: `app.status` and `app.validate`. It reads the endpoint the kernel hands it (`BENIX_ENDPOINT_FD=3`) and contains no socket code. The manifest's binary digest is a placeholder to be filled at package time.
+It answers the five mandatory ops (`describe`, `health`, `doctor.list`, `doctor.run`, `shutdown`) and two of its own: `app.status` and `app.validate`. It reads the endpoint the kernel hands it (`BENIX_ENDPOINT_FD=3`) ; the service binary opens no listening socket. The library beside it still contains older networking code that the service does not use. The manifest's binary digest is a placeholder to be filled at package time.
 
 The `benix app` verb in release 0.2 runs the earlier standalone tool, not this service.
 
 ## Depends on and used by
 
-**Depends on:** no other Kit as a required crate. The Rust crate has an optional `remote` feature that uses [Venue Kit](40-venue-kit.html). A separate integration crate depends on [Fabric Kit](40-fabric-kit.html) and [Message Kit](40-message-kit.html). The service manifest requires the `storage` profile.
+**Depends on:** no other Kit as a required crate. A `remote` feature, on by default, depends on [Venue Kit](40-venue-kit.html) by a local path. Standalone spike crates in the repository depend on [Fabric Kit](40-fabric-kit.html), [Message Kit](40-message-kit.html), [Storage Kit](40-storage-kit.html) and [Identity Kit](40-identity-kit.html). The service manifest requires the `storage` profile.
 
 **Used by:** the demo applications in the repository.
 
@@ -35,7 +35,7 @@ The `benix app` verb in release 0.2 runs the earlier standalone tool, not this s
 
 - The manifest, resolution and settings rules, checked by shared fixtures in Dart and Rust.
 - `SyncedStore` in both languages, with tests.
-- Hearth transport and worker-executor adapters, as a separate crate.
+- In-memory and worker-executor Hearth adapters in the crate, and a separate spike crate that uses Fabric Kit.
 - The service entry point, with tests of the service contract.
 
 **Does not exist yet**

@@ -33,7 +33,7 @@ The design anticipates host-level I/O daemons, installed by the device owner and
 
 **Does not exist yet**
 
-- Code, a spec, or a manifest of any kind.
+- Code, a spec or a manifest in the repository.
 
 ## Source
 
