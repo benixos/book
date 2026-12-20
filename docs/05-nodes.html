@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>5. Nodes · The BenixOS Book</title>
-<meta name="description" content="Draft. The node contract v0 is a 16-section draft that has not had an independent review. The claim flow is Built. The node agent exists only in a first, thin form (see Venue).">
+<meta name="description" content="Draft. The node contract v0 is a 16-section draft that has not had an independent review. The claim flow is Built (not re-checked for release 0.2).">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,12 +14,13 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html" aria-current="page">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html" aria-current="page">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="5-nodes">5. Nodes</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p><strong>Draft.</strong> The node contract v0 is a 16-section draft that has not had an independent review. The claim flow is <strong>Built</strong>. The node agent exists only in a first, thin form (see <a href="06-venue.html">Venue</a>).</p>
+<p><strong>Draft.</strong> The node contract v0 is a 16-section draft that has not had an independent review. The claim flow is <strong>Built</strong> (not re-checked for release 0.2).</p>
+<p><strong>The node agent is Partial.</strong> Two pieces exist: the Venue executor, live on four Linux nodes, and the <code>benix</code> kernel, which supervises Kit services on Ubuntu. The owner-signed binding record, the role check and owner-signed grants are <strong>not built</strong>.</p>
 </div>
 
 <p>A <strong>node</strong> is a machine, or a container, that runs a BenixOS <strong>node agent</strong> and has been <strong>claimed</strong> by an owner. The <strong>owner</strong> is the person whose key was pinned on the node at claim.</p>
@@ -30,6 +31,50 @@
 <li>It is bound to exactly one authority registry, or declares itself standalone.</li>
 <li>It meets the host profile for its OS (<a href="11-hosts-and-devicenix.html">Hosts</a>).</li>
 </ol>
+<h2 id="what-a-node-is-today">What a node is today</h2>
+<p>The sections below are the contract: what a node <strong>must</strong> do. This table is what exists, as of release 0.2.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>State</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Venue executor on a node</td>
+<td><strong>Built</strong>; live on four Linux nodes</td>
+<td>Follows the registry's event feed, runs containers under a local default-deny policy, and refreshes a remote node's lease by heartbeat (<a href="06-venue.html">Venue</a>)</td>
+</tr>
+<tr>
+<td>Node enrolment in a cluster</td>
+<td><strong>Built</strong>; live</td>
+<td>A node connects with its own certificate, listed on the registry, and its own token. Both are handed over by hand</td>
+</tr>
+<tr>
+<td><code>benix</code> kernel (<code>benix serve</code>)</td>
+<td><strong>Built</strong> and tested; Ubuntu 24.04 only; not shown running as a service on the live cluster</td>
+<td>Supervises Kit services under a native executor. It reads no device key, claim pin, role or grant</td>
+</tr>
+<tr>
+<td>Claim agent and mDNS advertiser</td>
+<td><strong>Built</strong> (separate repository; not re-checked for 0.2)</td>
+<td>Device claim and unclaimed-box discovery, below</td>
+</tr>
+<tr>
+<td>Owner-signed binding record, role check, registry key pin</td>
+<td><strong>Draft</strong></td>
+<td>Not found in the code of release 0.2 (the claim agent is not re-checked)</td>
+</tr>
+<tr>
+<td>Owner-signed capability grants and signed placements</td>
+<td><strong>Draft</strong></td>
+<td>Not built to the node contract. A signed app order does carry a per-device allow list for one app on one host (<a href="09-distribution.html">Distribution</a>, <a href="07-grants-and-enforcement.html">Grants and enforcement</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two Macs are part of the live cluster and report ready. The <code>benix</code> CLI has a client-only macOS build: it dials and never listens, and <code>benix serve</code> refuses macOS. The 0.2 package rollout did not include the Macs (<a href="11-hosts-and-devicenix.html">Hosts</a>).</p>
 <h2 id="claiming">Claiming</h2>
 <p>Claim binds a device to an owner: a <code>TPair</code> state machine, a LAN endpoint, and TPM binding where a TPM exists. A host without a TPM needs a root-of-trust provider seam, which is not built.</p>
 <p><strong>Discovery before claim.</strong> An unclaimed box advertises <code>_benixos._tcp</code> over mDNS so a client can find it. After claim, discovery is Venue's. Machines found by mDNS arrive in Venue as <em>pending</em> and are never nodes until an authoritative manager adopts them. <code>_hearth._tcp</code> is a discovery signal, never a trust signal.</p>
@@ -62,7 +107,7 @@
 <tr>
 <td><strong>Full</strong></td>
 <td>Yes, hosts services</td>
-<td>A DeviceNix box, an Ubuntu server, macOS (reduced)</td>
+<td>An Ubuntu server (live), a DeviceNix box, macOS (reduced; the host profile is written, <code>benix serve</code> does not run there)</td>
 </tr>
 <tr>
 <td><strong>Client</strong></td>
@@ -76,7 +121,8 @@
 <h2 id="update-and-supervision">Update and supervision</h2>
 <ul>
 <li><strong>Two speeds:</strong> the host image (A/B, with a health-gated commit) and components (versioned containers and Kits). A node must not be able to brick itself: a rollback must be demonstrated on a host profile before it claims "native host".</li>
-<li><strong>Supervision</strong> is a supervisor-agnostic contract: a start command, required environment, a health signal, and readiness and watchdog signalling. A <code>dinit</code> unit, a <code>systemd</code> unit and a <code>launchd</code> job are thin wrappers. On DeviceNix the agent is a native service, not a container.</li>
+<li><strong>The kernel is updated by installing a package by hand.</strong> Release 0.2 ships <code>benix</code> as a <code>.deb</code>, installed on four Linux nodes. There is no update channel (<a href="09-distribution.html">Distribution</a>).</li>
+<li><strong>Supervision</strong> is a supervisor-agnostic contract: a start command, required environment, a health signal, and readiness and watchdog signalling. A <code>dinit</code> unit, a <code>systemd</code> unit and a <code>launchd</code> job are thin wrappers. On DeviceNix the agent is a native service, not a container. On Ubuntu the host profile names <code>systemd</code>; the package does not yet ship a unit for <code>benix serve</code>.</li>
 </ul>
 <h2 id="next">Next</h2>
 <p><a href="06-venue.html">6. Venue</a></p>

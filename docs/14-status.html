@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>14. Status · The BenixOS Book</title>
-<meta name="description" content="A snapshot at 15 November 2026. Where this page and a repository disagree, the repository is right.">
+<meta name="description" content="A snapshot at 20 December 2026. Where this page and a repository disagree, the repository is right. What comes next is in the Roadmap.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,12 +14,12 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html" aria-current="page">14. Status</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html" aria-current="page">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="14-status">14. Status</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p>A snapshot at <strong>15 November 2026</strong>. Where this page and a repository disagree, the repository is right.</p>
+<p>A snapshot at <strong>20 December 2026</strong>. Where this page and a repository disagree, the repository is right. What comes next is in the <a href="15-roadmap.html">Roadmap</a>.</p>
 </div>
 
 <h2 id="what-exists">What exists</h2>
@@ -36,28 +36,52 @@
 <td>Public; v0 subset implemented</td>
 </tr>
 <tr>
-<td>Message Kit, Fabric Kit</td>
-<td>Pre-release</td>
+<td><code>benix</code> CLI and kernel (release line 0.2)</td>
+<td>CLI built and installed on four Linux nodes. Kernel (<code>benix serve</code>) built and tested; not shown running as a service on the live cluster. Six nodes, including two Macs, report ready</td>
 </tr>
 <tr>
-<td>Venue Kit and <code>venued</code></td>
-<td>Alpha; runnable</td>
+<td>Exit test for line 0.1</td>
+<td>Passed on the live cluster: 11 of 11 required checks. Seven are measured; four are a person's written sign-off, which the command labels as such</td>
 </tr>
 <tr>
 <td>Executor</td>
-<td>Built for a single node</td>
+<td>Partial: the interface and its conformance suite are built, with a native executor for Linux behind it. The container executor is a separate program, not yet behind the interface</td>
 </tr>
 <tr>
 <td>Several-node link and tools</td>
-<td>Built and reviewed against a simulated cluster</td>
+<td>Running on a live cluster; one failover between two hosts proven</td>
+</tr>
+<tr>
+<td>Venue Kit and <code>venued</code></td>
+<td>Alpha; runnable. Placement decides where an app launches, proven on two hosts</td>
+</tr>
+<tr>
+<td>Message Kit, Fabric Kit</td>
+<td>Pre-release; published on crates.io</td>
+</tr>
+<tr>
+<td>Inference Kit</td>
+<td>Alpha; published on crates.io</td>
+</tr>
+<tr>
+<td>Distribution mechanism (<a href="09-distribution.html">chapter 9</a>)</td>
+<td>Prototype, throwaway keys; not changed by release 0.2</td>
+</tr>
+<tr>
+<td>Signed app install</td>
+<td>Built: owner-signed orders; twelve signed apps installed on one node</td>
+</tr>
+<tr>
+<td>Local AI maintenance job</td>
+<td>Built: it proposes a change, waits for a person's approval, then lands a commit. Run end to end on a scratch repository</td>
+</tr>
+<tr>
+<td>Third-party crate policy</td>
+<td>Advisory; becomes blocking in 0.3. Allowlists are public</td>
 </tr>
 <tr>
 <td>Gateway and glues</td>
 <td>Live</td>
-</tr>
-<tr>
-<td>Distribution mechanism</td>
-<td>Prototype, throwaway keys</td>
 </tr>
 <tr>
 <td>Claim agent and mDNS advertiser</td>
@@ -65,11 +89,7 @@
 </tr>
 <tr>
 <td>Storage Kit</td>
-<td>Alpha</td>
-</tr>
-<tr>
-<td>Inference Kit</td>
-<td>Alpha</td>
+<td>Alpha; not yet for real secrets</td>
 </tr>
 <tr>
 <td>DeviceNix</td>
@@ -83,14 +103,15 @@
 </table></div>
 <h2 id="not-yet-built">Not yet built</h2>
 <ul>
-<li>Owner-signed grants and signed placements</li>
+<li>Owner-signed write grants and signed placements</li>
 <li>Sealing of node messages</li>
 <li>The Hearth conformance suite and a node conformance suite</li>
 <li>A local hub mode, so a household works without the internet</li>
 <li>Workload storage and egress control</li>
-<li>Real key custody for distribution signing</li>
+<li>Real key custody for distribution signing (no standby keys yet)</li>
 <li>A demonstrated DeviceNix rollback</li>
 <li>A stable API on any Kit</li>
+<li>A desktop session, and a signed macOS package</li>
 </ul>
 <h2 id="how-to-read-the-labels">How to read the labels</h2>
 <div class="tablewrap"><table>
@@ -120,8 +141,8 @@
 </tbody>
 </table></div>
 <h2 id="next">Next</h2>
-<p><a href="90-glossary.html">Glossary</a> · <a href="about.html">About this book</a></p>
-<div class="pager"><a href="13-security-model.html" rel="prev">← 13. The security model</a><a href="90-glossary.html" rel="next">Glossary →</a></div>
+<p><a href="15-roadmap.html">Roadmap</a> · <a href="90-glossary.html">Glossary</a> · <a href="about.html">About this book</a></p>
+<div class="pager"><a href="13-security-model.html" rel="prev">← 13. The security model</a><a href="15-roadmap.html" rel="next">15. Roadmap →</a></div>
 <footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
 </main></div>
 <script src="assets/site.js" defer></script>

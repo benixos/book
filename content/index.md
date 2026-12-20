@@ -36,6 +36,7 @@ BenixOS is a distributed operating system. It is composed of Kits, speaks the He
 ### Practice
 13. [The security model](13-security-model.html)
 14. [Status](14-status.html)
+15. [Roadmap](15-roadmap.html)
 
 ### Reference
 - [Glossary](90-glossary.html)

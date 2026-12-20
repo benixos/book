@@ -6,6 +6,8 @@ title: "9. Distribution"
 
 > [!info] State
 > **Partial.** A pre-beta prototype exists. It uses throwaway keys only, has not been audited, has never run against a hardware key, uses no TLS, and has no separate fetcher process.
+>
+> Release 0.2 did not change it, and its code was not re-run for 0.2. The signed app install, signed Kit lock and `.deb` package built in releases 0.1 and 0.2 are **separate mechanisms** ([Not this mechanism](#not-this-mechanism)).
 
 A **distribution** is a named bundle of services, for example a small household: media, home automation, a DNS filter. Think of it as an **app store with a notary**.
 
@@ -63,14 +65,26 @@ flowchart TB
 | A file on the node edited behind its back | Detected and refused |
 | Power cut mid-update | Old state intact; retry works |
 
+## Not this mechanism
+
+Releases 0.1 and 0.2 built three other ways to get software onto a machine. The first two are signed and were written separately, with their own formats and keys. None of the three uses channels, the resolver, or the owner's SSH-key admissions described above, and none changes the limits of the mechanism described above.
+
+| Mechanism | What it does | State |
+|---|---|---|
+| **Signed app install** (`benix app`) | An owner signs one order, naming a host, an app and its hash. A small root helper on that host checks the signature and installs one Wasm app, or removes it. There is no channel and no lock | **Built**; twelve signed apps installed on one node, under a pinned key (recorded by a person's written sign-off) |
+| **Signed Kit lock** (`benix serve`) | An Ed25519-signed list of Kit digests, checked under a key the operator pinned, before the kernel starts a Kit from BenixOS or from a fork | **Built**; covers those two origins only |
+| **Package** (`benix build`) | Builds a `.deb` for Ubuntu. The macOS target is a stub | **Built**; the package is installed on four Linux nodes |
+
+Put differently: a node can be given signed software today, but not through the seven steps above. Those seven steps remain a prototype.
+
 ## Limitations
 
-- **Every key is a throwaway.** Offline roots on hardware tokens and an owner key held on a device are not built.
+- **Every key in this mechanism is a throwaway.** Offline roots on hardware tokens and an owner key held on a device are not built.
 - **There is no separate fetcher process**, and the HTTP source is a test stub.
 - **Runtime enforcement is not built.** Nothing reads the admitted ceiling at run time.
 - **Binary services run as the node's own user**, without a sandbox.
-- **Not yet exercised:** more than one node, placement by Venue, and the real gateway and grants.
-- **The node's own update** (the agent and claim sit outside the distribution) has no channel.
+- **Not yet exercised:** more than one node, placement by Venue, and the real gateway and grants. The live cluster exercises several nodes and Venue placement, but with the mechanisms in the table above, not this one.
+- **The node's own update** (the agent and claim sit outside the distribution) has no channel. Release 0.2 updates the `benix` kernel through an operating-system package instead.
 
 ## Next
 

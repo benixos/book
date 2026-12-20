@@ -7,7 +7,11 @@ title: "11. Hosts and DeviceNix"
 > [!info] State
 > **DeviceNix: Partial.** It boots headless on AMD64 and has A/B update plumbing. **Rollback has never been demonstrated.**
 >
-> **Other hosts:** Ubuntu is what runs today. macOS and Windows are **Draft**.
+> **Ubuntu 24.04: Partial.** A host profile and a `.deb` exist, and the `.deb` is installed on four Linux nodes. No service unit for `benix serve` ships.
+>
+> **macOS: Partial.** Two Macs report ready in the cluster. The `benix` CLI has a client-only macOS build; `benix serve` refuses macOS.
+>
+> **Windows: Draft**; its profile is client-only and answers "not available" to every question.
 
 BenixOS runs on **any host that meets the node contract**. DeviceNix is the native one.
 
@@ -31,24 +35,34 @@ The plan is to build an **all-in-one, heavily instrumented AMD64 desktop image f
 
 | Piece | Role |
 |---|---|
-| `libbenix` | Portable primitives, built for four targets; a candidate for the node contract's primitive layer |
+| `libbenix` | Portable primitives, in a separate repository; a candidate for the node contract's primitive layer. The 0.2 kernel does not link it |
 | Claim agent | Device claim ([Nodes](05-nodes.html)) |
 | mDNS advertiser | Unclaimed-box discovery |
 
 ## Host profiles
 
-A first cut, to be settled by testing:
+Release 0.2 added a **host-profile interface**. A profile describes one operating system as data: its supervisor, how root operations are authorised, its local transport, where the device key lives, how the kernel updates and ships, which sandbox duties it can hold and which it cannot, and which host checks `benix doctor` runs. A conformance suite checks every profile, a fork's included.
+
+Two profiles are written, `ubuntu` and `darwin`. `devicenix` is **parked** and `win32` is **client-only**: every question about either answers "not available". Detection is strict. On Linux it accepts Ubuntu 24.04 only and refuses a container, a derivative distribution and any other release; on macOS it accepts Apple silicon at or above a verified release.
+
+The table below is the node contract's first cut, to be settled by testing. Where the written profiles differ from it, the cell says so.
 
 | Requirement | DeviceNix | Ubuntu | macOS | Windows | Android and iOS |
 |---|---|---|---|---|---|
-| Class | full | full | full, reduced | client until a named-pipe transport exists | client |
-| Agent supervision | `dinit`, native | `systemd` | `launchd` | Windows service, later | n/a |
-| Rootless runtime | per image | rootless Podman | a VM backend only | WSL2 or a VM | none |
-| Local IPC | seqpacket, kernel peer creds | seqpacket | stream-framed (to build) | named pipe (to build) | n/a |
-| Cgroup limits | to build | yes | no | no | n/a |
-| Update | A/B image | OS package manager | signed package | `benix-update` | store |
+| Class | full | full | full, reduced (profile); the `benix` CLI has a client-only build | client until a named-pipe transport exists | client |
+| Agent supervision | `dinit`, native | `systemd` (no unit for `benix serve` ships yet) | `launchd` | Windows service, later | n/a |
+| Rootless runtime | per image | rootless Podman (profile); the executor in use today drives Docker | a VM backend only | WSL2 or a VM | none |
+| Local IPC | seqpacket, kernel peer creds | seqpacket (profile); stream-framed in the kernel's runtime | stream-framed, built in the kernel's runtime | named pipe (to build) | n/a |
+| Cgroup limits | to build | yes: the native executor sets memory and process limits and a CPU weight | no; process count only | no | n/a |
+| Update | A/B image | OS package manager (`.deb`: built) | signed package (not built) | `benix-update` | store |
 
-The local bus uses `AF_UNIX SOCK_SEQPACKET`, which does not run on macOS. The proposed fix is length-prefixed framing over a stream socket carrying the same envelope bytes. Windows would use named pipes. **Loopback TCP is not allowed for the agent**: it has no peer identity.
+`AF_UNIX SOCK_SEQPACKET` does not run on macOS. The fix is length-prefixed framing over a stream socket, and it is built: the kernel's runtime uses a four-byte big-endian length and a 1 MiB cap on stream sockets on every host, Linux included, so one codec serves all of them. The Ubuntu profile still names seqpacket. Windows would use named pipes. **Loopback TCP is not allowed for the agent**: it has no peer identity.
+
+## macOS today
+
+Two Macs are in the live cluster and report ready. The `benix` CLI has a client-only macOS build: it dials the cluster and never opens a listening socket. `benix serve` refuses macOS, so the kernel does not run there. The 0.2 package rollout did not include the Macs.
+
+The host profile describes a reduced node: a `launchd` supervisor, a signed package, a device key held in a file-based keychain, and sandboxing that covers a native process but not a container. The Venue executor has a preview backend for sandboxed native processes on macOS ([Venue](06-venue.html)). A signed macOS package is not built.
 
 ## Reference hardware
 

@@ -5,7 +5,7 @@ title: "12. Building on BenixOS"
 # 12. Building on BenixOS
 
 > [!info] State
-> **App Context Kit: alpha.** How a third party would package and publish an app is **Draft**.
+> **Application Kit: alpha**, the canonical successor to App Context Kit, which is now legacy; the section below describes App Context Kit. How a third party would package and publish an app is **Draft**.
 
 ## What can run on a node
 
@@ -17,7 +17,7 @@ title: "12. Building on BenixOS"
 
 A workload's language is not the OS's concern. The OS runs it.
 
-## App Context Kit
+## App Context Kit (legacy)
 
 One spec, two implementations (a Dart core with a Flutter companion, and a Rust crate), both held to **shared conformance fixtures**. It gives an app:
 

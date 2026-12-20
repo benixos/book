@@ -14,13 +14,15 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html" aria-current="page">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html" aria-current="page">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="11-hosts-and-devicenix">11. Hosts and DeviceNix</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
 <p><strong>DeviceNix: Partial.</strong> It boots headless on AMD64 and has A/B update plumbing. <strong>Rollback has never been demonstrated.</strong></p>
-<p><strong>Other hosts:</strong> Ubuntu is what runs today. macOS and Windows are <strong>Draft</strong>.</p>
+<p><strong>Ubuntu 24.04: Partial.</strong> A host profile and a <code>.deb</code> exist, and the <code>.deb</code> is installed on four Linux nodes. No service unit for <code>benix serve</code> ships.</p>
+<p><strong>macOS: Partial.</strong> Two Macs report ready in the cluster. The <code>benix</code> CLI has a client-only macOS build; <code>benix serve</code> refuses macOS.</p>
+<p><strong>Windows: Draft</strong>; its profile is client-only and answers "not available" to every question.</p>
 </div>
 
 <p>BenixOS runs on <strong>any host that meets the node contract</strong>. DeviceNix is the native one.</p>
@@ -69,7 +71,7 @@
 <tbody>
 <tr>
 <td><code>libbenix</code></td>
-<td>Portable primitives, built for four targets; a candidate for the node contract's primitive layer</td>
+<td>Portable primitives, in a separate repository; a candidate for the node contract's primitive layer. The 0.2 kernel does not link it</td>
 </tr>
 <tr>
 <td>Claim agent</td>
@@ -82,7 +84,9 @@
 </tbody>
 </table></div>
 <h2 id="host-profiles">Host profiles</h2>
-<p>A first cut, to be settled by testing:</p>
+<p>Release 0.2 added a <strong>host-profile interface</strong>. A profile describes one operating system as data: its supervisor, how root operations are authorised, its local transport, where the device key lives, how the kernel updates and ships, which sandbox duties it can hold and which it cannot, and which host checks <code>benix doctor</code> runs. A conformance suite checks every profile, a fork's included.</p>
+<p>Two profiles are written, <code>ubuntu</code> and <code>darwin</code>. <code>devicenix</code> is <strong>parked</strong> and <code>win32</code> is <strong>client-only</strong>: every question about either answers "not available". Detection is strict. On Linux it accepts Ubuntu 24.04 only and refuses a container, a derivative distribution and any other release; on macOS it accepts Apple silicon at or above a verified release.</p>
+<p>The table below is the node contract's first cut, to be settled by testing. Where the written profiles differ from it, the cell says so.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -99,14 +103,14 @@
 <td>Class</td>
 <td>full</td>
 <td>full</td>
-<td>full, reduced</td>
+<td>full, reduced (profile); the <code>benix</code> CLI has a client-only build</td>
 <td>client until a named-pipe transport exists</td>
 <td>client</td>
 </tr>
 <tr>
 <td>Agent supervision</td>
 <td><code>dinit</code>, native</td>
-<td><code>systemd</code></td>
+<td><code>systemd</code> (no unit for <code>benix serve</code> ships yet)</td>
 <td><code>launchd</code></td>
 <td>Windows service, later</td>
 <td>n/a</td>
@@ -114,7 +118,7 @@
 <tr>
 <td>Rootless runtime</td>
 <td>per image</td>
-<td>rootless Podman</td>
+<td>rootless Podman (profile); the executor in use today drives Docker</td>
 <td>a VM backend only</td>
 <td>WSL2 or a VM</td>
 <td>none</td>
@@ -122,30 +126,33 @@
 <tr>
 <td>Local IPC</td>
 <td>seqpacket, kernel peer creds</td>
-<td>seqpacket</td>
-<td>stream-framed (to build)</td>
+<td>seqpacket (profile); stream-framed in the kernel's runtime</td>
+<td>stream-framed, built in the kernel's runtime</td>
 <td>named pipe (to build)</td>
 <td>n/a</td>
 </tr>
 <tr>
 <td>Cgroup limits</td>
 <td>to build</td>
-<td>yes</td>
-<td>no</td>
+<td>yes: the native executor sets memory and process limits and a CPU weight</td>
+<td>no; process count only</td>
 <td>no</td>
 <td>n/a</td>
 </tr>
 <tr>
 <td>Update</td>
 <td>A/B image</td>
-<td>OS package manager</td>
-<td>signed package</td>
+<td>OS package manager (<code>.deb</code>: built)</td>
+<td>signed package (not built)</td>
 <td><code>benix-update</code></td>
 <td>store</td>
 </tr>
 </tbody>
 </table></div>
-<p>The local bus uses <code>AF_UNIX SOCK_SEQPACKET</code>, which does not run on macOS. The proposed fix is length-prefixed framing over a stream socket carrying the same envelope bytes. Windows would use named pipes. <strong>Loopback TCP is not allowed for the agent</strong>: it has no peer identity.</p>
+<p><code>AF_UNIX SOCK_SEQPACKET</code> does not run on macOS. The fix is length-prefixed framing over a stream socket, and it is built: the kernel's runtime uses a four-byte big-endian length and a 1 MiB cap on stream sockets on every host, Linux included, so one codec serves all of them. The Ubuntu profile still names seqpacket. Windows would use named pipes. <strong>Loopback TCP is not allowed for the agent</strong>: it has no peer identity.</p>
+<h2 id="macos-today">macOS today</h2>
+<p>Two Macs are in the live cluster and report ready. The <code>benix</code> CLI has a client-only macOS build: it dials the cluster and never opens a listening socket. <code>benix serve</code> refuses macOS, so the kernel does not run there. The 0.2 package rollout did not include the Macs.</p>
+<p>The host profile describes a reduced node: a <code>launchd</code> supervisor, a signed package, a device key held in a file-based keychain, and sandboxing that covers a native process but not a container. The Venue executor has a preview backend for sandboxed native processes on macOS (<a href="06-venue.html">Venue</a>). A signed macOS package is not built.</p>
 <h2 id="reference-hardware">Reference hardware</h2>
 <p>Two reference families: a Raspberry Pi 5 and compute-module class, and an AMD64 micro-ATX class. DeviceNix consumes their board bring-up and peripheral support from a separate hardware program.</p>
 <h2 id="next">Next</h2>
