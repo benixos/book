@@ -61,9 +61,11 @@ Evidence is the test, not intent.
 
 | Kit | Status | Job |
 |---|---|---|
-| **App Context Kit** | alpha | One spec and shared fixtures that a Dart and a Rust implementation both pass: an app's identity, directories, settings, roster presence, Venue session, peers |
+| **Application Kit** | alpha | The application runtime: application manifests and capability declarations, `SyncedStore` (replicated key-value state), and the `app` Kit service. The canonical successor to App Context Kit |
 | **Interface Kit** | alpha | Cross-platform UI patterns; module `mold` |
 | **Work Strip Kit** | alpha | Workflow as one component; module `dispatcher` |
+
+> App Context Kit, which this chapter listed before, is **legacy**: Application Kit supersedes it and the repository is kept for history.
 
 ### Intelligence and build
 

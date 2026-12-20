@@ -5,7 +5,7 @@ title: "2. Architecture"
 # 2. Architecture
 
 > [!info] State
-> The layering is settled. The node runtime and placement path are **Partial** (one node). The node contract is **Draft**.
+> The layering is settled. The node runtime and placement path are **Partial**: they run on a live cluster as of release 0.2, but this chapter has not yet been re-checked against the `benix` kernel. The node contract is **Draft**.
 
 ![BenixOS system architecture](assets/benixos-system-architecture.svg)
 

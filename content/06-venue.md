@@ -9,7 +9,7 @@ title: "6. Venue"
 >
 > **The executor:** **Built** for a single node. It has no signed placements or grants and speaks plain HTTP.
 >
-> **Several nodes:** built and reviewed only against a simulated cluster.
+> **Several nodes:** running on a live cluster of four Linux nodes since release 0.2. This chapter describes the first, container-only executor; release 0.2 added a native executor inside the `benix` kernel, and the details below have not yet been re-checked against it.
 
 Venue is the directory, scheduler and ledger for **every place work can run**: a machine, a VM, an API provider, a rentable cloud pool, a peripheral behind a host. **It does not run the work.** The node agent does.
 

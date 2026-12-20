@@ -19,6 +19,7 @@ title: "14. Status"
 | Venue Kit and `venued` | Alpha; runnable. Placement decides where an app launches, proven on two hosts |
 | Message Kit, Fabric Kit | Pre-release; published on crates.io |
 | Inference Kit | Alpha; published on crates.io |
+| Distribution mechanism (chapter 9) | Prototype, throwaway keys; not changed by release 0.2 |
 | Signed app install | Built: owner-signed orders; twelve signed apps installed on one node |
 | Local AI maintenance job | Built: it proposes a change, waits for a person's approval, then lands a commit. Run end to end on a scratch repository |
 | Third-party crate policy | Advisory; becomes blocking in 0.3. Allowlists are public |
