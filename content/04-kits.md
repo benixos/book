@@ -75,7 +75,7 @@ The Service column says what the Kit contributes under the rule above.
 |---|---|---|---|
 | [**Storage Kit**](40-storage-kit.html) | alpha | Linked into the kernel | Content-addressed storage: BLAKE3, chunking, Zstd packfiles, per-partition isolation |
 | [**Identity Kit**](40-identity-kit.html) | alpha | Linked into the kernel | `ServicePrincipal`, account and family types, an OIDC client, capability primitives; module `claim` |
-| [**Stash Kit**](40-stash-kit.html) | alpha (not re-checked) | None defined | Working-memory layer on Storage Kit. No repository exists |
+| **Stash Kit** | alpha (not re-checked) | None defined | Working-memory layer on Storage Kit. No repository exists |
 
 ### Placement and runtime
 
@@ -107,14 +107,14 @@ The Service column says what the Kit contributes under the rule above.
 
 ### Device stack, set aside
 
-The Kit registry folds these four into one combined entry for a device program, and that entry is set aside. Each keeps its own status and page.
+The Kit registry folds these four into one combined entry for a device program, and that entry is set aside. Each keeps its own status; none has a page, because the program is paused.
 
 | Kit | Status | Service | Job |
 |---|---|---|---|
-| [**Platform Kit**](40-platform-kit.html) | design | Designed, not built | Board bring-up for two board families |
-| [**Device Kit**](40-device-kit.html) | design | Designed, not built | Display, audio, input and sensor abstractions |
-| [**Score Kit**](40-score-kit.html) | design | Designed, not built | The per-device conductor framework |
-| [**App Store Kit**](40-app-store-kit.html) | design | Designed, not built | Installable-app runtime, manifest, signing and catalog |
+| **Platform Kit** | design | Designed, not built | Board bring-up for two board families |
+| **Device Kit** | design | Designed, not built | Display, audio, input and sensor abstractions |
+| **Score Kit** | design | Designed, not built | The per-device conductor framework |
+| **App Store Kit** | design | Designed, not built | Installable-app runtime, manifest, signing and catalog |
 
 ## Dependencies
 
