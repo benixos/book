@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manifest Kit · The BenixOS Book</title>
+<meta name="description" content="Part of 4. Kits.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="The BenixOS Book">
+<meta property="og:title" content="Manifest Kit · The BenixOS Book">
+<meta property="og:image" content="https://benixos.com/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html" aria-current="page">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<main>
+<h1 id="manifest-kit">Manifest Kit</h1>
+<p>Part of <a href="04-kits.html">4. Kits</a>.</p>
+<div class="callout callout-info">
+<p class="callout-title">State</p>
+<p><strong>alpha.</strong> Build tooling exists. The repository's README still describes the contents from before the Kit was renamed.</p>
+</div>
+
+<h2 id="what-it-is">What it is</h2>
+<p>Manifest Kit generates operating systems from a manifest. The charter is that each OS or app is one manifest over a common component catalog, resolved by one build pipeline. It is build-time only and nothing of it runs on a node.</p>
+<p>It also owns the shared target schema (<code>os</code>, <code>arch</code>, <code>board</code>, <code>platform</code>) that any Kit with more than one build target selects against.</p>
+<h2 id="service">Service</h2>
+<p><strong>No service.</strong> Build-time tooling; nothing of it runs on a node. No <code>kit.toml</code> and no service binary were found in its repository.</p>
+<h2 id="depends-on-and-used-by">Depends on and used by</h2>
+<p><strong>Depends on:</strong> no other Kit as a crate.</p>
+<p><strong>Used by:</strong> per the Kit registry, the BenixOS build pipeline and the base library's cross-platform build. Its Kit-selection graph lists the other Kits.</p>
+<h2 id="what-exists-and-what-does-not">What exists and what does not</h2>
+<p><strong>Exists</strong></p>
+<ul>
+<li>A Kit-selection graph in Kconfig, with resolver and dependency-check scripts.</li>
+<li>The target schema and target list under <code>docs/</code>.</li>
+<li>A Yocto meta-layer and build entry scripts from the earlier tooling.</li>
+</ul>
+<p><strong>Does not exist yet</strong></p>
+<ul>
+<li>The manifest schema, resolver and shared pipeline library the charter describes, as a code base. The Kit registry describes them; the repository holds scripts and documents.</li>
+<li>Rust code. The Kit registry lists Rust; none is on the main branch.</li>
+<li>A README that matches the Kit.</li>
+</ul>
+<h2 id="source">Source</h2>
+<p>Repository <code>manifest-kit</code>: not yet public. Not published on crates.io.</p>
+<div class="pager"><a href="40-interface-kit.html" rel="prev">← Interface Kit</a><a href="40-media-kit.html" rel="next">Media Kit →</a></div>
+<footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
+</main></div>
+<script src="assets/site.js" defer></script>
+</body></html>

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>12. Building on BenixOS · The BenixOS Book</title>
-<meta name="description" content="Application Kit: alpha, the canonical successor to App Context Kit, which is now legacy; the section below describes App Context Kit. How a third party would package and publish an app is Draft.">
+<meta name="description" content="Application Kit: alpha, the canonical successor to App Context Kit, which is legacy. Three ways to run something exist today: a container under the Venue executor, a Kit service under the kernel, and ">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,12 +14,12 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html" aria-current="page">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html" aria-current="page">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="12-building-on-benixos">12. Building on BenixOS</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p><strong>Application Kit: alpha</strong>, the canonical successor to App Context Kit, which is now legacy; the section below describes App Context Kit. How a third party would package and publish an app is <strong>Draft</strong>.</p>
+<p><strong>Application Kit: alpha</strong>, the canonical successor to App Context Kit, which is <strong>legacy</strong>. Three ways to run something exist today: a container under the Venue executor, a Kit service under the kernel, and a Wasm app installed by a signed order. How a third party would package and publish an app is <strong>Draft</strong>.</p>
 </div>
 
 <h2 id="what-can-run-on-a-node">What can run on a node</h2>
@@ -34,23 +34,44 @@
 <tbody>
 <tr>
 <td><strong>A container</strong></td>
-<td>An OCI image pinned by digest</td>
-<td><strong>Built</strong>: the executor runs it under local policy</td>
+<td>An OCI image, named in the executor's allow list</td>
+<td><strong>Built</strong>: the Venue executor runs it under local policy. The four Linux nodes of the live cluster run the executor and report Ready</td>
 </tr>
 <tr>
-<td><strong>A binary</strong></td>
+<td><strong>A Kit service</strong></td>
+<td>A native binary described by a <code>kit.toml</code>, started by <code>benix serve</code></td>
+<td><strong>Built</strong> for Linux (Ubuntu 24.04 only). Not shown running as a service on the live cluster. The kernel starts a Kit from <code>owner</code> or <code>dev</code> on the operator's word, or from BenixOS or a fork through a signed lock; there is no install path for anyone else's</td>
+</tr>
+<tr>
+<td><strong>A Wasm app</strong></td>
+<td>One component, installed on one host by an owner-signed order (<code>benix app</code>), with a per-device list of who may open it</td>
+<td><strong>Built</strong>: twelve signed apps installed on one node (recorded by a person's written sign-off)</td>
+</tr>
+<tr>
+<td><strong>A binary, through the distribution mechanism</strong></td>
 <td>A signed artifact, only if the operator allows</td>
-<td><strong>Prototype</strong>, in the distribution mechanism</td>
+<td><strong>Partial</strong>: a prototype with throwaway keys (<a href="09-distribution.html">Distribution</a>)</td>
 </tr>
 <tr>
 <td><strong>A service behind the gateway</strong></td>
 <td>A glue plus the upstream service</td>
-<td><strong>Built</strong>, outside Venue</td>
+<td><strong>Built</strong>, outside Venue and outside the release 0.2 exit check (<a href="08-gateway-and-services.html">Gateway</a>)</td>
 </tr>
 </tbody>
 </table></div>
 <p>A workload's language is not the OS's concern. The OS runs it.</p>
+<h2 id="application-kit">Application Kit</h2>
+<p>Application Kit is the application runtime Kit. The Kit registry gives it three things: application manifests and capability declarations, <code>SyncedStore</code> (replicated key-value state), and the <code>app</code> Kit service.</p>
+<p>What its main branch holds today:</p>
+<ul>
+<li><strong>A manifest parser.</strong> An application's <code>app.json</code> is read for a reverse-DNS id, a name, a version, the list of Kits it uses, an environment prefix and a Venue mode. It does not read capability declarations yet.</li>
+<li><strong><code>SyncedStore</code></strong>, in Rust and in Dart with the same wire shape: key-value state with compare-and-swap writes, prefix watches, snapshots and catch-up from a sequence number. It keeps its state in memory and in snapshot files; it does not sit on Storage Kit yet.</li>
+<li><strong>The <code>app</code> Kit service</strong>, <code>benixos-app</code>, with a <code>kit.toml</code>. It answers the mandatory Kit service operations plus <code>app.status</code> and <code>app.validate</code>, and it asks for a Storage Kit partition, <code>household/shared</code>. The entry hash in its <code>kit.toml</code> is a placeholder until the binary is packaged.</li>
+<li><strong>A work runtime.</strong> A worker daemon reachable over TCP or a Unix socket, with no authentication of its own (it must be bound to loopback or a restricted socket), an executor backed by Venue that moves work to another worker if one dies mid-run, and a transport adapter shaped like Hearth topics over a pluggable link (it does not depend on Fabric Kit itself).</li>
+</ul>
+<p>The repository is private, and its README still describes the earlier Kit.</p>
 <h2 id="app-context-kit-legacy">App Context Kit (legacy)</h2>
+<p>Application Kit supersedes this Kit, and its repository is kept for history. This is what it did:</p>
 <p>One spec, two implementations (a Dart core with a Flutter companion, and a Rust crate), both held to <strong>shared conformance fixtures</strong>. It gives an app:</p>
 <ul>
 <li>an <strong>identity</strong>,</li>
@@ -68,6 +89,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Declare an application and keep its replicated state</td>
+<td>Application Kit</td>
+</tr>
 <tr>
 <td>Talk to the household</td>
 <td>Fabric Kit over Message Kit</td>
@@ -109,28 +134,34 @@
 <tr>
 <th>Needs</th>
 <th>What the node must provide</th>
+<th>Today</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>A directory mounted <strong>read-only</strong></td>
 <td>A typed, owner-granted resource, <strong>never a host path</strong></td>
+<td>None. Policy v0 refuses every mount</td>
 </tr>
 <tr>
 <td>A <strong>secret file</strong></td>
 <td>Secrets delivery: not an environment variable, a command line or an image layer</td>
+<td>Not built. The policy refuses an environment value shaped like a credential</td>
 </tr>
 <tr>
 <td><strong>Exposure with no network</strong></td>
 <td>The node proxies a Unix socket to loopback or the fabric</td>
+<td>Not built. A policy can allow a published port, bound to loopback by default</td>
 </tr>
 <tr>
 <td>An image to <strong>pin by digest</strong></td>
 <td>A registry whose manifest digest a lock can name</td>
+<td>The policy accepts a digest pin and always pulls a tag</td>
 </tr>
 <tr>
 <td>An <strong>unprivileged user</strong></td>
 <td>The node's own user, not a uid baked into the image</td>
+<td>A fixed non-root uid from the policy</td>
 </tr>
 </tbody>
 </table></div>

@@ -14,21 +14,23 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html" aria-current="page">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html" aria-current="page">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="7-grants-and-enforcement">7. Grants and enforcement</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
 <p><strong>Executor policy v0: Built</strong>, default-deny. It is a local policy, not a grant system.</p>
-<p><strong>Owner-signed grants: Draft.</strong> A prototype of the typed-address rule exists. Nothing on the grant path is built to the node contract.</p>
+<p><strong>Owner-signed grants on the node: Draft.</strong> Nothing on a node's grant path checks one, and no node calls the capability-token library that now exists (<a href="#the-capability-token-library">below</a>). <strong>Signed placements: Draft.</strong></p>
+<p><strong>Signed app orders, the signed Kit lock and the kernel's admin socket: Built</strong>, as separate mechanisms (<a href="#what-is-signed-today">below</a>). None is a grant system.</p>
 </div>
 
-<p>BenixOS enforces authority <strong>at the resource</strong>, not at the edge. The node agent is where scope, attenuation and revocation are checked.</p>
+<p>BenixOS enforces authority <strong>at the resource</strong>, not at the edge. The design puts scope, attenuation and revocation checks in the node agent. This chapter first describes that design, then what is built.</p>
 <h2 id="the-grant-model">The grant model</h2>
+<p>This section is the design. No node checks a grant today.</p>
 <p>There is one grant system:</p>
 <ul>
 <li><strong>Owner-signed, per-grantee, typed</strong> <em>use</em> and <em>egress</em> grants, issued by the device-root holder and <strong>verifiable offline</strong>.</li>
-<li>Venue reads them through a <code>Grants</code> trait. Scheduler caller caps are not grants.</li>
+<li>Venue reads them through a <code>Grants</code> trait. Scheduler caller caps are not grants. Today the registry's implementation reads a static grants file kept by the operator; the trait is the seam.</li>
 <li>The issuer chain is <strong>device-root holder, then attenuated delegate, then member</strong>, verified offline. An identity provider authenticates the person to the consent step and is <strong>never an input to a node's check</strong>.</li>
 </ul>
 <h3 id="three-rules-for-the-grant-path">Three rules for the grant path</h3>
@@ -37,14 +39,14 @@
 <li><strong>An address is parsed once into a typed value</strong> that rejects every non-canonical spelling. The gate, the proof-of-possession signature and the executor all consume that one value.</li>
 <li><strong>The executor builds upstream requests from typed segments</strong> with per-segment encoding, then <strong>asserts</strong> scheme, host, port, base prefix and segment count. Unknown means deny.</li>
 </ol>
-<p>The spellings a parser must survive include <code>//</code>, <code>.</code>, <code>..</code>, <code>%2e</code>, <code>%2f</code>, double encoding, <code>\</code>, <code>?</code>, <code>#</code>, <code>;</code>, case variants, Unicode, control characters and empty segments.</p>
+<p>A spike of the typed-address rule was written outside any repository's main branch; no released component carries it. The spellings a parser must survive include <code>//</code>, <code>.</code>, <code>..</code>, <code>%2e</code>, <code>%2f</code>, double encoding, <code>\</code>, <code>?</code>, <code>#</code>, <code>;</code>, case variants, Unicode, control characters and empty segments.</p>
 <h3 id="attenuation-and-revocation">Attenuation and revocation</h3>
 <ul>
 <li>Attenuation may <strong>only narrow</strong>: fewer operations, a longer prefix, an earlier expiry. It is checkable offline.</li>
 <li>Revocation is <strong>short-lived grants plus a node-local revocation list</strong>. The revocation SLA is the grant's TTL.</li>
 </ul>
 <h2 id="placement-checks">Placement checks</h2>
-<p>For each placement the agent checks:</p>
+<p>This is the design; none of it is built. For each placement the agent must check:</p>
 <ol>
 <li>the <strong>signature</strong>, made with the registry key;</li>
 <li>the registry <strong>incarnation</strong>;</li>
@@ -53,7 +55,7 @@
 <li>that the <strong>grants verify offline</strong> and cover the work;</li>
 <li>that the spec fits <strong>node-local policy</strong>.</li>
 </ol>
-<p>Any failure refuses the placement. The <strong>fencing token</strong> is <code>(registry key id, incarnation, hold revision)</code>, minted by the registry. A restored registry starts a new incarnation, and the owner re-anchors nodes.</p>
+<p>Any failure must refuse the placement. The <strong>fencing token</strong> is <code>(registry key id, incarnation, hold revision)</code>, minted by the registry. A restored registry starts a new incarnation, and the owner re-anchors nodes.</p>
 <h3 id="partition-policy">Partition policy</h3>
 <p>Each workload declares what happens if the node loses its registry.</p>
 <div class="tablewrap"><table>
@@ -79,8 +81,48 @@
 </tbody>
 </table></div>
 <p>"Unknown" refuses new work. It never kills running work by itself.</p>
+<h2 id="the-capability-token-library">The capability-token library</h2>
+<p>Identity Kit's main branch carries a <code>cap</code> feature. It is not in the published 0.2.0 crate, and no node calls it. It holds:</p>
+<ul>
+<li>a grant signed by a realm root, and a chain of caveat blocks, each signed by the previous holder and each strictly narrowing its parent: paths, operations, locality, spend, validity window, delegation depth and audience;</li>
+<li>a signed revocation list that only moves forward, which can revoke a principal or one delegation chain;</li>
+<li>an offline verifier that re-checks narrowing at every hop, fails closed, and returns an opaque error across a wire while keeping the exact reason for a local audit log.</li>
+</ul>
+<p>A chain has at most 16 blocks and a delegated block lives at most a day. A path must already be in plain form (no empty, <code>.</code> or <code>..</code> segment, and only a small set of characters) and is matched segment by segment.</p>
+<p>It is the first code behind the design above, and it stops short of it: the verifier takes the revocation list as an optional input, and the typed-address rule for upstream requests is separate. The <a href="15-roadmap.html">Roadmap</a> lists a breaking release of the identity library with revocation built in.</p>
+<h2 id="what-is-signed-today">What is signed today</h2>
+<p>Releases 0.1 and 0.2 built three mechanisms that check a signature or a caller. Each has its own format and keys, and none is the grant system above.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>What it checks</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner-signed app order</strong></td>
+<td>An Ed25519 signature, verified strictly before the order is parsed. The order names an account, a host, a sequence number, an issue and expiry time, one app with its size and hash, and a per-device list of who may open it. The helper refuses a stale sequence number (a high-water mark is committed before it applies anything), a time outside the window, another host's order, and a component that does not match the signed hash</td>
+<td>Installing or removing one Wasm app on one host</td>
+</tr>
+<tr>
+<td><strong>Signed Kit lock</strong></td>
+<td>An Ed25519 signature over domain-separated bytes, under a key the operator pinned; at most 256 Kits, each with a manifest hash and an entry hash</td>
+<td>Admitting a BenixOS or fork Kit to the kernel, at start-up only</td>
+</tr>
+<tr>
+<td><strong>Admin socket</strong></td>
+<td>Mode <code>0600</code> in a <code>0700</code> directory. The peer's user id, asked of the operating system, must be the kernel's or root</td>
+<td><code>benix get</code>, <code>describe</code> and <code>logs</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limits of the signed Kit lock.</strong> The kernel reads it once, at start-up. A Kit the operator declares as <code>owner</code> or <code>dev</code> needs no lock and runs as a user-class Kit on the operator's word. There is one pinned key per origin, with no rotation or revocation, no persistent floor on the lock's sequence number, and no signed update path. Changing a key means editing the kernel's configuration.</p>
+<p><code>benix-root</code>, the privileged helper, runs a closed list of fixed operations. It opens each program it runs and checks that it is a regular file owned by root, not writable by group or others and not setuid, and it has no sockets.</p>
+<p>A signed app order carries a sequence number checked against a persisted high-water mark, and an expiry time, which resembles two of the placement checks above. It names one app for one host, and it is not a signed placement.</p>
 <h2 id="executor-policy-v0">Executor policy v0</h2>
-<p>The executor's policy is <strong>local to the node</strong> and read once at start. Unknown keys are an error. <strong>Nothing runs until the owner allows an image by digest.</strong></p>
+<p>The executor's policy is <strong>local to the node</strong> and read once at start. Unknown keys are an error. <strong>Nothing runs until the owner's allow list names its image.</strong> An entry can name a repository, a tag, a digest or a path prefix; only a digest pins the content.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -99,11 +141,11 @@
 </tr>
 <tr>
 <td>Docker socket</td>
-<td>A workload that asks for <code>docker.sock</code> is refused</td>
+<td>A workload cannot reach it: v0 has no mounts of any kind</td>
 </tr>
 <tr>
 <td>Mounts</td>
-<td>Any host-path mount is denied. Named volumes are the next step</td>
+<td>None. A non-empty mounts list is refused. Named volumes are the next step</td>
 </tr>
 <tr>
 <td>User</td>
@@ -130,9 +172,10 @@
 <p>The executor acts only on containers that carry the managed label, this node's name <strong>and this install's random instance id</strong>. A foreign or old container is never touched.</p>
 <h2 id="not-yet-built">Not yet built</h2>
 <ul>
-<li>Owner-signed grants. The executor's local policy stands in for them.</li>
+<li>Owner-signed grants on the node. The executor's local policy stands in for them, and the capability-token library is not wired to any node.</li>
 <li>Signed placements. The executor trusts <code>venued</code> over a token.</li>
 <li>The typed-address library on the live path.</li>
+<li>An authenticated operator path to the kernel beyond the peer-user check.</li>
 </ul>
 <h2 id="next">Next</h2>
 <p><a href="08-gateway-and-services.html">8. The gateway and services</a></p>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inference Kit · The BenixOS Book</title>
+<meta name="description" content="Part of 4. Kits.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:site_name" content="The BenixOS Book">
+<meta property="og:title" content="Inference Kit · The BenixOS Book">
+<meta property="og:image" content="https://benixos.com/og-image.png">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html" aria-current="page">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<main>
+<h1 id="inference-kit">Inference Kit</h1>
+<p>Part of <a href="04-kits.html">4. Kits</a>.</p>
+<div class="callout callout-info">
+<p class="callout-title">State</p>
+<p><strong>alpha.</strong> Published on crates.io. Real code and tests exist, with a <code>kit.toml</code> and a service entry point on the main branch. The service is not shown running under the kernel on the live cluster.</p>
+</div>
+
+<h2 id="what-it-is">What it is</h2>
+<p>Inference Kit is local-first inference orchestration. It gives an application one inference API over local models and, only when you opt in, cloud providers. It has a model registry whose files are hash-verified, routing with a privacy gate that fails closed, egress control, and a spend ledger.</p>
+<p>The default build is local-only and sends nothing anywhere. Cloud adapters and local backends are opt-in features.</p>
+<h2 id="service">Service</h2>
+<p><strong>Role <code>inference</code>.</strong> Service binary <code>benixos-inference</code>, built from this repository, with a <code>kit.toml</code> at the repository root. Hearth service <code>benixos.inference/1</code>; it provides <code>inference@1</code> and requires <code>storage@1</code>. It runs under the native executor, node-local, with a GPU optional.</p>
+<p>It answers the five mandatory ops (<code>describe</code>, <code>health</code>, <code>doctor.list</code>, <code>doctor.run</code>, <code>shutdown</code>) and four of its own: <code>infer</code>, <code>backends.list</code>, <code>models.list</code> and <code>route.classify</code>. It reads the endpoint the kernel hands it (<code>BENIX_ENDPOINT_FD=3</code>) and contains no socket code. The manifest's binary digest is a placeholder to be filled at package time.</p>
+<p>The <code>inference-kit</code> command is a separate client binary, not the service.</p>
+<h2 id="depends-on-and-used-by">Depends on and used by</h2>
+<p><strong>Depends on:</strong> no other Kit as a crate. Its service manifest requires the <code>storage</code> profile from <a href="40-storage-kit.html">Storage Kit</a>.</p>
+<p><strong>Used by:</strong> <a href="40-errand-kit.html">Errand Kit</a>'s service manifest requires the <code>inference</code> profile.</p>
+<h2 id="what-exists-and-what-does-not">What exists and what does not</h2>
+<p><strong>Exists</strong></p>
+<ul>
+<li>A core trait and model registry with YAML catalogs and BLAKE3-verified files.</li>
+<li>Candle backends for text, image and embedding requests, as opt-in features; a GPU path that is a proof of concept.</li>
+<li>Egress policy, credential sources, a spend ledger and provider adapters, as opt-in features.</li>
+<li>The service entry point and manifest, with tests of the service contract.</li>
+</ul>
+<p><strong>Does not exist yet</strong></p>
+<ul>
+<li>Message transport and storage integration in the library itself.</li>
+<li>A stable API. The crate is pre-1.0 and its changelog lists changes.</li>
+<li>Egress control for calls that bypass the router. The README lists which calls those are.</li>
+</ul>
+<h2 id="source">Source</h2>
+<p>Public repository <code>inference-kit</code>. Published on crates.io as <a href="https://crates.io/crates/slashbuilder-inference-kit"><code>slashbuilder-inference-kit</code></a>, version 0.2.0.</p>
+<div class="pager"><a href="40-identity-kit.html" rel="prev">← Identity Kit</a><a href="40-interface-kit.html" rel="next">Interface Kit →</a></div>
+<footer>© 2026 Lockamy Studios · Cary, NC · We use AI tools to help build and write this site; a person reviews what we publish.</footer>
+</main></div>
+<script src="assets/site.js" defer></script>
+</body></html>

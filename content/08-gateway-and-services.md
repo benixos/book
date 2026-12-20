@@ -5,7 +5,9 @@ title: "8. The gateway and services"
 # 8. The gateway and services
 
 > [!info] State
-> **Gateway: Built and live.** The split into a node agent and a smaller gateway is **Draft**.
+> **Gateway: Built.** Its repository has a test suite. The release 0.2 exit check does not exercise the gateway, so this book does not say whether one runs on the current cluster.
+>
+> The split into a node agent and a smaller gateway is **Draft**: the code has not been split.
 
 ## What the gateway is
 
@@ -13,14 +15,18 @@ The per-device **fabric edge** of a household. Today one process does all of thi
 
 - speaks Hearth to a hub (the fabric edge),
 - exposes household resources (the resource provider),
-- runs services in containers (the service runtime),
+- runs services in containers (the service runtime: a first Docker integration, described in its own source as a proof of concept),
 - installs services (the installer),
 - normalises namespace paths,
 - and checks capabilities.
 
 It runs with no hub, in a local-only mode.
 
+**Its capability check is its own.** Authorisation in the gateway is path-prefix based and matched segment by segment. For a mounted service, the paths that may be invoked come from the `grants` block of its catalog manifest; an operator-set list covers a mount whose manifest has none. A household-wide consent record switches on the few capabilities a manifest marks off by default. It is not the owner-signed grant of [Grants and enforcement](07-grants-and-enforcement.html).
+
 ## What it becomes
+
+This is the design. The gateway's repository still holds the service runtime, the resource provider and the cluster code.
 
 The Venue node agent takes **resource provision and placement enforcement**. The gateway keeps an **optional cross-network router** plus **system administration and user management**.
 
@@ -40,11 +46,11 @@ It stays one repository and one install command, as two units.
 
 A **glue** is a service adapter. It exposes an upstream service, such as a media server, a home-automation hub, a DNS filter or a camera system, as nodes in the namespace. Glues are service adapters, not gateway features.
 
-**A glue must bind loopback and require authentication.** It is reachable only by the node agent, with a token required off loopback.
+**The design rule is that a glue binds loopback and requires authentication.**
 
 ## The service catalog
 
-The catalog holds service manifests: data only. It is the de facto package format.
+The catalog holds service manifests: data only. Its index lists sixteen services today, each with a manifest validated against a schema (`schemaVersion` 1). A manifest names the container image, the glue and the capabilities the service offers, and what the person must supply at install. The catalog is a separate repository from the gateway.
 
 ## The namespace operations
 

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>8. The gateway and services · The BenixOS Book</title>
-<meta name="description" content="Gateway: Built and live. The split into a node agent and a smaller gateway is Draft.">
+<meta name="description" content="Gateway: Built. Its repository has a test suite. The release 0.2 exit check does not exercise the gateway, so this book does not say whether one runs on the current cluster.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,12 +14,13 @@
 </head><body>
 <header class="top"><a class="home" href="https://benixos.com/"><picture><source srcset="assets/brand/lockup-reverse.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup.svg" alt="BenixOS home" width="102" height="26"></picture></a><nav aria-label="BenixOS"><a href="https://benixos.com/writing/">Writing</a><a href="https://benixos.com/changes/">Changes</a><a href="https://benixos.com/code/">Code</a><a href="index.html" aria-current="page">The Book</a></nav></header>
 <div class="wrap">
-<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html" aria-current="page">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
+<nav class="side" aria-label="Chapters"><a class="brand" href="index.html">The BenixOS Book</a><details id="nav" open><summary>Chapters</summary><ul><li class="grp">What it is</li><li><a href="01-what-benixos-is.html">1. What BenixOS is</a></li><li><a href="02-architecture.html">2. Architecture</a></li><li class="grp">Foundations</li><li><a href="03-hearth.html">3. Hearth</a></li><li><a href="04-kits.html">4. Kits</a></li><li class="grp">The system</li><li><a href="05-nodes.html">5. Nodes</a></li><li><a href="06-venue.html">6. Venue</a></li><li><a href="07-grants-and-enforcement.html">7. Grants and enforcement</a></li><li><a href="08-gateway-and-services.html" aria-current="page">8. The gateway and services</a></li><li><a href="09-distribution.html">9. Distribution</a></li><li><a href="10-data-and-identity.html">10. Data and identity</a></li><li class="grp">Underneath and on top</li><li><a href="11-hosts-and-devicenix.html">11. Hosts and DeviceNix</a></li><li><a href="12-building-on-benixos.html">12. Building on BenixOS</a></li><li class="grp">Practice</li><li><a href="13-security-model.html">13. The security model</a></li><li><a href="14-status.html">14. Status</a></li><li><a href="15-roadmap.html">15. Roadmap</a></li><li class="grp">Kits</li><li><a href="40-application-kit.html">Application Kit</a></li><li><a href="40-errand-kit.html">Errand Kit</a></li><li><a href="40-fabric-kit.html">Fabric Kit</a></li><li><a href="40-identity-kit.html">Identity Kit</a></li><li><a href="40-inference-kit.html">Inference Kit</a></li><li><a href="40-interface-kit.html">Interface Kit</a></li><li><a href="40-manifest-kit.html">Manifest Kit</a></li><li><a href="40-media-kit.html">Media Kit</a></li><li><a href="40-message-kit.html">Message Kit</a></li><li><a href="40-mold-kit.html">Mold Kit</a></li><li><a href="40-service-kit.html">Service Kit</a></li><li><a href="40-spec-kit.html">Spec Kit</a></li><li><a href="40-storage-kit.html">Storage Kit</a></li><li><a href="40-substrate-kit.html">Substrate Kit</a></li><li><a href="40-venue-kit.html">Venue Kit</a></li><li><a href="40-work-strip-kit.html">Work Strip Kit</a></li><li><a href="41-game-kit.html">Game Kit (sketch)</a></li><li class="grp">Reference</li><li><a href="90-glossary.html">Glossary</a></li><li><a href="about.html">About this book</a></li></ul></details></nav>
 <main>
 <h1 id="8-the-gateway-and-services">8. The gateway and services</h1>
 <div class="callout callout-info">
 <p class="callout-title">State</p>
-<p><strong>Gateway: Built and live.</strong> The split into a node agent and a smaller gateway is <strong>Draft</strong>.</p>
+<p><strong>Gateway: Built.</strong> Its repository has a test suite. The release 0.2 exit check does not exercise the gateway, so this book does not say whether one runs on the current cluster.</p>
+<p>The split into a node agent and a smaller gateway is <strong>Draft</strong>: the code has not been split.</p>
 </div>
 
 <h2 id="what-the-gateway-is">What the gateway is</h2>
@@ -27,13 +28,15 @@
 <ul>
 <li>speaks Hearth to a hub (the fabric edge),</li>
 <li>exposes household resources (the resource provider),</li>
-<li>runs services in containers (the service runtime),</li>
+<li>runs services in containers (the service runtime: a first Docker integration, described in its own source as a proof of concept),</li>
 <li>installs services (the installer),</li>
 <li>normalises namespace paths,</li>
 <li>and checks capabilities.</li>
 </ul>
 <p>It runs with no hub, in a local-only mode.</p>
+<p><strong>Its capability check is its own.</strong> Authorisation in the gateway is path-prefix based and matched segment by segment. For a mounted service, the paths that may be invoked come from the <code>grants</code> block of its catalog manifest; an operator-set list covers a mount whose manifest has none. A household-wide consent record switches on the few capabilities a manifest marks off by default. It is not the owner-signed grant of <a href="07-grants-and-enforcement.html">Grants and enforcement</a>.</p>
 <h2 id="what-it-becomes">What it becomes</h2>
+<p>This is the design. The gateway's repository still holds the service runtime, the resource provider and the cluster code.</p>
 <p>The Venue node agent takes <strong>resource provision and placement enforcement</strong>. The gateway keeps an <strong>optional cross-network router</strong> plus <strong>system administration and user management</strong>.</p>
 <div class="tablewrap"><table>
 <thead>
@@ -84,9 +87,9 @@
 <p>It stays one repository and one install command, as two units.</p>
 <h2 id="service-glues">Service glues</h2>
 <p>A <strong>glue</strong> is a service adapter. It exposes an upstream service, such as a media server, a home-automation hub, a DNS filter or a camera system, as nodes in the namespace. Glues are service adapters, not gateway features.</p>
-<p><strong>A glue must bind loopback and require authentication.</strong> It is reachable only by the node agent, with a token required off loopback.</p>
+<p><strong>The design rule is that a glue binds loopback and requires authentication.</strong></p>
 <h2 id="the-service-catalog">The service catalog</h2>
-<p>The catalog holds service manifests: data only. It is the de facto package format.</p>
+<p>The catalog holds service manifests: data only. Its index lists sixteen services today, each with a manifest validated against a schema (<code>schemaVersion</code> 1). A manifest names the container image, the glue and the capabilities the service offers, and what the person must supply at install. The catalog is a separate repository from the gateway.</p>
 <h2 id="the-namespace-operations">The namespace operations</h2>
 <p>The gateway speaks a namespace protocol: <strong>walk, read, write, invoke, watch, manifest</strong>. It is <strong>experimental and not frozen</strong>. It is planned to move into the system tree as a separate spec with a Hearth <code>payload_type</code> binding. It is BenixOS's equivalent of Plan 9's file operations over a household.</p>
 <h2 id="next">Next</h2>
