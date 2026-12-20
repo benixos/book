@@ -5,7 +5,7 @@ title: "15. Roadmap"
 # 15. Roadmap
 
 > [!info] State
-> A plan, last revised **20 December 2026**. It has **no dates**: the order of the releases is firm for now, what is inside each one can move, and a release ships when its exit test passes. Where this page and [Status](14-status.html) disagree, Status is right about what exists.
+> A plan, last revised **19 December 2026**. It has **no dates**: the order of the releases is firm for now, what is inside each one can move, and a release ships when its exit test passes. Where this page and [Status](14-status.html) disagree, Status is right about what exists.
 
 ## How releases work
 

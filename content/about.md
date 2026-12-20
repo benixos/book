@@ -16,7 +16,7 @@ Kit statuses use the registry's words: design, scaffold, alpha, pre-release, sta
 
 ## Status
 
-Written in November 2026. Most of the code described is unpublished, and parts of it change often. Where a page and a repository disagree, the repository is right.
+First written in November 2026 and last updated on 19 December 2026. Some of the code described is public and much is not, and parts of it change often. Where a page and a repository disagree, the repository is right.
 
 ## AI assistance
 

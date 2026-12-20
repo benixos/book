@@ -5,7 +5,7 @@ title: "14. Status"
 # 14. Status
 
 > [!info] State
-> A snapshot at **20 December 2026**. Where this page and a repository disagree, the repository is right. What comes next is in the [Roadmap](15-roadmap.html).
+> A snapshot at **19 December 2026**. Where this page and a repository disagree, the repository is right. What comes next is in the [Roadmap](15-roadmap.html).
 
 ## What exists
 
@@ -23,7 +23,7 @@ title: "14. Status"
 | Signed app install | Built: owner-signed orders; twelve signed apps installed on one node |
 | Local AI maintenance job | Built: it proposes a change, waits for a person's approval, then lands a commit. Run end to end on a scratch repository |
 | Third-party crate policy | Advisory; becomes blocking in 0.3. Allowlists are public |
-| Gateway and glues | Live |
+| Gateway and glues | Built; not re-checked on the current cluster |
 | Claim agent and mDNS advertiser | Built |
 | Storage Kit | Alpha; not yet for real secrets |
 | DeviceNix | Partial: boots headless; rollback not shown |
