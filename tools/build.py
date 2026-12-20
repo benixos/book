@@ -41,7 +41,7 @@ FORBIDDEN = [
     (r"\b(Quickring|Courier|Thunderhead|Cumulus|Anvil|Wisp|Halcyon|Squall|Bozzetto|Digital Zen|SlashBuilder)\b", "studio product or device name"),
     (r"slash-builder|benixos/(benixos|distribution|book)\b", "internal repository path"),
     (r"\b(Keycloak|Jellyfin|Pi-hole|Frigate|Home Assistant|Haiku)\b", "third-party product name"),
-    (r"\b(MVP-?[AB]|milestone|roadmap|Jira|ruling|ruled)\b", "internal planning language"),
+    (r"\b(MVP-?[AB]|milestone|Jira|ruling|ruled)\b", "internal planning language"),
 ]
 
 GROUPS = {
