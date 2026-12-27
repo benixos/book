@@ -69,8 +69,10 @@ def main():
 
     print("HTTPS certificate")
     try:
+        ctx = ssl.create_default_context()
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         with socket.create_connection((HOST, 443), timeout=20) as s:
-            with ssl.create_default_context().wrap_socket(s, server_hostname=HOST) as t:
+            with ctx.wrap_socket(s, server_hostname=HOST) as t:
                 cert = t.getpeercert()
         end = datetime.datetime.strptime(cert["notAfter"], "%b %d %H:%M:%S %Y %Z")
         now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
